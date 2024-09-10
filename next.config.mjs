@@ -1,8 +1,9 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  basePath: "/portfolio-vercel",
   reactStrictMode: true,
   images: {
-    // unoptimized: true, // Disable image optimization
+    unoptimized: true, // Disable image optimization
     remotePatterns: [
       {
         protocol: 'https',
@@ -10,7 +11,7 @@ const nextConfig = {
       },
     ],
   },
-  // output: 'export', // Enable static export
+  output: "export",  // <=== enables static exports
 };
 
 export default nextConfig;
