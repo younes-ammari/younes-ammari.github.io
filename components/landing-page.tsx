@@ -8,23 +8,23 @@ import Image from 'next/image'
 import { Moon, Sun, Mail, Github, Linkedin, Calendar, ChevronRight, Eye, Code } from 'lucide-react'
 
 const workExperience = [
-  { 
-    id: 1, 
-    title: "Full Stack Developer", 
+  {
+    id: 1,
+    title: "Full Stack Developer",
     company: "HealthTech Solutions",
     period: "2022 - Present",
     description: "Developed and maintained various healthcare applications, integrating AI and machine learning models for improved patient care and diagnosis."
   },
-  { 
-    id: 2, 
-    title: "Medical Intern", 
+  {
+    id: 2,
+    title: "Medical Intern",
     company: "City General Hospital",
     period: "2021 - 2022",
     description: "Rotated through various departments, gaining hands-on experience in patient care, diagnosis, and treatment planning."
   },
-  { 
-    id: 3, 
-    title: "Research Assistant", 
+  {
+    id: 3,
+    title: "Research Assistant",
     company: "University Medical Center",
     period: "2020 - 2021",
     description: "Assisted in medical research projects, focusing on the application of AI in early disease detection and prevention."
@@ -36,7 +36,7 @@ const projects = [
     id: 1,
     title: "AI-Powered Diagnosis Assistant",
     description: "An AI tool to assist doctors in diagnosing complex cases.",
-    image: "/placeholder.svg?height=100&width=100",
+    image: "https://i.sstatic.net/y9DpT.jpg",
     category: "Web",
     sourceCode: "https://github.com/example/ai-diagnosis",
   },
@@ -44,7 +44,7 @@ const projects = [
     id: 2,
     title: "Patient Management System",
     description: "A comprehensive system for managing patient records and appointments.",
-    image: "/placeholder.svg?height=100&width=100",
+    image: "https://i.sstatic.net/y9DpT.jpg",
     category: "Desktop",
     sourceCode: "https://github.com/example/patient-management",
   },
@@ -52,14 +52,14 @@ const projects = [
     id: 3,
     title: "Medical Research Database",
     description: "A centralized database for medical research papers and findings.",
-    image: "/placeholder.svg?height=100&width=100",
+    image: "https://i.sstatic.net/y9DpT.jpg",
     category: "Web",
   },
   {
     id: 4,
     title: "HealthTrack Mobile App",
     description: "A mobile app for patients to track their health metrics and medication.",
-    image: "/placeholder.svg?height=100&width=100",
+    image: "https://i.sstatic.net/y9DpT.jpg",
     category: "Mobile",
     sourceCode: "https://github.com/example/health-track",
   },
@@ -67,7 +67,7 @@ const projects = [
     id: 5,
     title: "Medical Dashboard UI",
     description: "A modern and intuitive UI design for a medical dashboard.",
-    image: "/placeholder.svg?height=100&width=100",
+    image: "https://i.sstatic.net/y9DpT.jpg",
     category: "UI/UX",
   },
 ]
@@ -77,19 +77,19 @@ const blogPosts = [
     id: 1,
     title: "The Future of AI in Healthcare",
     description: "Exploring how AI is revolutionizing the healthcare industry.",
-    image: "/placeholder.svg?height=200&width=400",
+    image: "https://i.sstatic.net/y9DpT.jpg",
   },
   {
     id: 2,
     title: "Balancing Medicine and Technology",
     description: "My journey as a doctor and developer, and how I combine both fields.",
-    image: "/placeholder.svg?height=200&width=400",
+    image: "https://i.sstatic.net/y9DpT.jpg",
   },
   {
     id: 3,
     title: "Ethical Considerations in Medical AI",
     description: "Discussing the ethical implications of AI in medical diagnosis and treatment.",
-    image: "/placeholder.svg?height=200&width=400",
+    image: "https://i.sstatic.net/y9DpT.jpg",
   },
 ]
 
@@ -98,53 +98,105 @@ const products = [
     id: 1,
     title: "MedAI Diagnostic Tool",
     description: "An AI-powered diagnostic tool for medical professionals.",
-    image: "/placeholder.svg?height=100&width=100",
+    image: "https://i.sstatic.net/y9DpT.jpg",
     category: "Web",
   },
   {
     id: 2,
     title: "HealthTrack Wearable",
     description: "A wearable device for continuous health monitoring.",
-    image: "/placeholder.svg?height=100&width=100",
+    image: "https://i.sstatic.net/y9DpT.jpg",
     category: "Apps",
   },
   {
     id: 3,
     title: "DocConnect Platform",
     description: "A telemedicine platform connecting doctors and patients.",
-    image: "/placeholder.svg?height=100&width=100",
+    image: "https://i.sstatic.net/y9DpT.jpg",
     category: "Web",
   },
   {
     id: 4,
     title: "MedOffice Suite",
     description: "A comprehensive desktop application for medical office management.",
-    image: "/placeholder.svg?height=100&width=100",
+    image: "https://i.sstatic.net/y9DpT.jpg",
     category: "Desktop",
   },
 ]
 
+// const skills = [
+//   { name: "Python", level: 90 },
+//   { name: "React", level: 85 },
+//   { name: "Node.js", level: 80 },
+//   { name: "Machine Learning", level: 75 },
+//   { name: "UI/UX Design", level: 70 },
+// ]
+
+// const tools = ["VS Code", "PyCharm", "Git", "Docker", "Figma", "TensorFlow", "PyTorch"]
+
+// const certifications = [
+//   { name: "Full Stack Web Development", organization: "Udacity" },
+//   { name: "Machine Learning", organization: "Coursera" },
+//   { name: "UI/UX Design", organization: "Google" },
+// ]
+
+
 const skills = [
-  { name: "Python", level: 90 },
-  { name: "React", level: 85 },
-  { name: "Node.js", level: 80 },
-  { name: "Machine Learning", level: 75 },
-  { name: "UI/UX Design", level: 70 },
-]
+  { name: "Python", level: 90, type: "Technical" },
+  { name: "React", level: 85, type: "Technical" },
+  { name: "Node.js", level: 80, type: "Technical" },
+  { name: "Machine Learning", level: 75, type: "Technical" },
+  { name: "UI/UX Design", level: 70, type: "Technical" },
+  { name: "Communication", level: 90, type: "Soft" },
+  { name: "Problem-solving", level: 85, type: "Soft" },
+  { name: "Leadership", level: 80, type: "Soft" },
+  { name: "Teamwork", level: 75, type: "Soft" },
+  { name: "Flexibility", level: 70, type: "Soft" },
+  { name: "Clinical Assessment", level: 90, type: "Clinical" },
+  { name: "Patient Care", level: 85, type: "Clinical" },
+  { name: "Medical Procedures", level: 80, type: "Clinical" },
+  { name: "Interpersonal Skills", level: 75, type: "Clinical" },
+];
 
 const tools = ["VS Code", "PyCharm", "Git", "Docker", "Figma", "TensorFlow", "PyTorch"]
 
 const certifications = [
-  { name: "Full Stack Web Development", organization: "Udacity" },
-  { name: "Machine Learning", organization: "Coursera" },
-  { name: "UI/UX Design", organization: "Google" },
-]
+  { name: "Full Stack Web Development", organization: "Udacity", type: "Technical" },
+  { name: "Machine Learning", organization: "Coursera", type: "Technical" },
+  { name: "UI/UX Design", organization: "Google", type: "Technical" },
+  { name: "Practical Conducts in ENT and Ophthalmology", organization: "Doctors Academy", type: "Clinical" },
+  { name: "CPR & Emergency Cardiovascular Care (ECC)", organization: "Intensive Care Unit (Saadna Mohammed Abdennour University Hospital)", type: "Clinical" },
+  { name: "Basic Life Support (BLS)", organization: "Najda Association", type: "Clinical" },
+  { name: "Stanford University's Code in Place", organization: "Stanford University", type: "Technical" },
+  { name: "Fundamentals of Deep Learning", organization: "NVIDIA", type: "Technical" },
+  { name: "Introduction to Biomedical Engineering", organization: "Rwaq", type: "Clinical" },
+  { name: "Python course", organization: "Kaggle", type: "Technical" },
+  { name: "Python 3 Tutorial course", organization: "SoloLearn", type: "Technical" },
+  { name: "Introduction to Machine Learning", organization: "Kaggle", type: "Technical" },
+  { name: "Python (Basic)", organization: "HackerRank", type: "Technical" },
+  { name: "Presentation Skills Online Course", organization: "Udemy", type: "Soft" },
+  { name: "B2+ English Certificate", organization: "EF Standard English Test – EF SET", type: "Soft" },
+  { name: "Africa Code Week Workshop", organization: "World Learning (STEAM days)", type: "Technical" },
+  { name: "Soft Skills Training", organization: "Souf Academy", type: "Soft" },
+];
 
-export function LandingPage() {
+const awards = [
+  { name: "Top 5 Best Projects in Generative AI Hackathon (Virtual AI Patient)", type: "International" },
+  { name: "Top 60 projects among 222 in Hajj & Umrah Challenge (Mataa project)", type: "International" },
+  { name: "1st place at Algeria Junior Entrepreneurs Competition", type: "National" },
+  { name: "3rd place at Desert Impact Hackathon", type: "National" },
+  { name: "1st place at TAHADIGIMACT Hackathon", type: "National" },
+  { name: "2nd place at Startup Weekend Sidi Bel-Abbes Competition", type: "National" },
+];
+
+export default function LandingPage() {
   const [darkMode, setDarkMode] = useState(false)
   const [activeFilter, setActiveFilter] = useState('all')
   const [projectFilter, setProjectFilter] = useState('all')
   const [productFilter, setProductFilter] = useState('all')
+  const [skillFilter, setSkillFilter] = useState('all')
+  const [certFilter, setCertFilter] = useState('all')
+  const [awardFilter, setAwardFilter] = useState('all')
 
   useEffect(() => {
     if (darkMode) {
@@ -160,10 +212,16 @@ export function LandingPage() {
     { id: 'experience', label: 'Experience' },
     { id: 'blog', label: 'Blog' },
     { id: 'products', label: 'Products' },
+    { id: 'certificats', label: 'Certificats' },
   ]
 
   const projectCategories = ['all', 'Mobile', 'Web', 'Desktop', 'UI/UX']
   const productCategories = ['all', 'Apps', 'Web', 'Desktop']
+  const skillCategories = ['all', 'Clinical', 'Technical', 'Soft'];
+  const certCategories = ['all', 'Clinical', 'Technical', 'Other'];
+  const awardCategories = ['all', 'International', 'National'];
+
+
 
   return (
     <div className={`min-h-screen ${darkMode ? 'dark' : ''}`}>
@@ -177,12 +235,12 @@ export function LandingPage() {
           {darkMode ? <Sun className="h-[1.2rem] w-[1.2rem]" /> : <Moon className="h-[1.2rem] w-[1.2rem]" />}
         </Button>
 
-        <header className="bg-white dark:bg-gray-800 shadow-md">
+        <header className="bg-white dark:bg-gray-800">
           <div className="max-w-6xl mx-auto px-4 py-6">
             <div className="flex items-center justify-between mb-6">
               <div className="flex items-center">
                 <Image
-                  src="/placeholder.svg?height=80&width=80"
+                  src="https://i.sstatic.net/y9DpT.jpg"
                   alt="Profile"
                   width={80}
                   height={80}
@@ -393,6 +451,40 @@ export function LandingPage() {
                   </CardFooter>
                 </Card>
               )}
+              
+              {(activeFilter === 'all' || activeFilter === 'certificats') && (
+                <Card>
+                  <CardHeader>
+                    <CardTitle>Certifications & Courses</CardTitle>
+                    <div className="flex space-x-2 mt-2">
+                      {certCategories.map((category) => (
+                        <Button
+                          key={category}
+                          variant={certFilter === category ? "default" : "outline"}
+                          onClick={() => setCertFilter(category)}
+                          size="sm"
+                        >
+                          {category}
+                        </Button>
+                      ))}
+                    </div>
+                  </CardHeader>
+                  <CardContent>
+                    <ul className="space-y-2">
+                      {certifications
+                        .filter(cert => certFilter === 'all' || cert.type === certFilter)
+                        .map((cert) => (
+                          <li key={cert.name} className="flex items-center">
+                            <svg className="w-4 h-4 mr-2 text-green-500 dark:text-green-400" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                              <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd"></path>
+                            </svg>
+                            <span>{cert.name} <span className="text-gray-500 dark:text-gray-400">({cert.type})</span> - <span className="text-gray-500 dark:text-gray-400">{cert.organization}</span></span>
+                          </li>
+                        ))}
+                    </ul>
+                  </CardContent>
+                </Card>
+              )}
             </div>
 
             <div className="space-y-8">
@@ -419,8 +511,8 @@ export function LandingPage() {
                         <span className="text-sm font-medium text-gray-500 dark:text-gray-400">{skill.level}%</span>
                       </div>
                       <div className="w-full bg-gray-200 rounded-full h-2.5 dark:bg-gray-700">
-                        <div 
-                          className="bg-blue-600 h-2.5 rounded-full dark:bg-blue-500" 
+                        <div
+                          className="bg-blue-600 h-2.5 rounded-full dark:bg-blue-500"
                           style={{ width: `${skill.level}%` }}
                         ></div>
                       </div>
@@ -442,7 +534,7 @@ export function LandingPage() {
                 </CardContent>
               </Card>
 
-              <Card>
+              {/* <Card>
                 <CardHeader>
                   <CardTitle>Certifications</CardTitle>
                 </CardHeader>
@@ -458,7 +550,42 @@ export function LandingPage() {
                     ))}
                   </ul>
                 </CardContent>
+              </Card> */}
+
+
+
+              <Card>
+                <CardHeader>
+                  <CardTitle>Awards</CardTitle>
+                  <div className="flex space-x-2 mt-2">
+                    {awardCategories.map((category) => (
+                      <Button
+                        key={category}
+                        variant={awardFilter === category ? "default" : "outline"}
+                        onClick={() => setAwardFilter(category)}
+                        size="sm"
+                      >
+                        {category}
+                      </Button>
+                    ))}
+                  </div>
+                </CardHeader>
+                <CardContent>
+                  <ul className="space-y-2">
+                    {awards
+                      .filter(award => awardFilter === 'all' || award.type === awardFilter)
+                      .map((award) => (
+                        <li key={award.name} className="flex items-center">
+                          <svg className="w-4 h-4 mr-2 text-yellow-500 dark:text-yellow-400" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371.26.951.95l-3.293 1.07a1 1 0 000 1.902l3.293 1.07c.41.138.55.57.5.951h-3.462a1 1 0 00-.951.95l-1.07 3.292c-.299.921-.901.921-1.199 0l-1.07-3.292a1 1 0 00-.951-.69h-3.462c-.969 0-1.371-.26-.951-.95l3.293-1.07a1 1 0 000-1.902l-3.293-1.07c-.41-.138-.55-.57-.5-.951h3.462a1 1 0 00.951-.95l1.07-3.292c.299-.921.901-.921 1.199 0z" />
+                          </svg>
+                          <span>{award.name} <span className="text-gray-500 dark:text-gray-400">({award.type})</span></span>
+                        </li>
+                      ))}
+                  </ul>
+                </CardContent>
               </Card>
+
 
               <Button className="w-full">
                 <Calendar className="mr-2 h-4 w-4" /> Book a Consultation
