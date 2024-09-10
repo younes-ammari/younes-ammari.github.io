@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import Image from 'next/image'
-import { Moon, Sun, Mail, Github, Linkedin, Calendar, ChevronRight, Eye, Code } from 'lucide-react'
+import { Moon, Sun, Mail, Github, Linkedin, Calendar, ChevronRight, Eye, Code, PhoneCall, Check, AwardIcon } from 'lucide-react'
 import { Progress } from './ui/progress'
 
 const workExperience = [
@@ -125,23 +125,6 @@ const products = [
   },
 ]
 
-// const skills = [
-//   { name: "Python", level: 90 },
-//   { name: "React", level: 85 },
-//   { name: "Node.js", level: 80 },
-//   { name: "Machine Learning", level: 75 },
-//   { name: "UI/UX Design", level: 70 },
-// ]
-
-// const tools = ["VS Code", "PyCharm", "Git", "Docker", "Figma", "TensorFlow", "PyTorch"]
-
-// const certifications = [
-//   { name: "Full Stack Web Development", organization: "Udacity" },
-//   { name: "Machine Learning", organization: "Coursera" },
-//   { name: "UI/UX Design", organization: "Google" },
-// ]
-
-
 const skills = [
   { name: "Python", level: 90, type: "Technical" },
   { name: "React", level: 85, type: "Technical" },
@@ -182,13 +165,14 @@ const certifications = [
 ];
 
 const awards = [
-  { name: "Top 5 Best Projects in Generative AI Hackathon (Virtual AI Patient)", type: "International" },
-  { name: "Top 60 projects among 222 in Hajj & Umrah Challenge (Mataa project)", type: "International" },
-  { name: "1st place at Algeria Junior Entrepreneurs Competition", type: "National" },
-  { name: "3rd place at Desert Impact Hackathon", type: "National" },
-  { name: "1st place at TAHADIGIMACT Hackathon", type: "National" },
-  { name: "2nd place at Startup Weekend Sidi Bel-Abbes Competition", type: "National" },
+  { id: 1, name: "Top 5 Best Projects in Generative AI Hackathon (Virtual AI Patient)", type: "International", period: "2024" },
+  { id: 2, name: "Top 60 projects among 222 in Hajj & Umrah Challenge (Mataa project)", type: "International", period: "2023" },
+  { id: 3, name: "1st place at Algeria Junior Entrepreneurs Competition", type: "National", period: "2022" },
+  { id: 4, name: "3rd place at Desert Impact Hackathon", type: "National", period: "2021" },
+  { id: 5, name: "1st place at TAHADIGIMACT Hackathon", type: "National", period: "2020" },
+  { id: 6, name: "2nd place at Startup Weekend Sidi Bel-Abbes Competition", type: "National", period: "2019" },
 ];
+
 
 export default function LandingPage() {
   const [darkMode, setDarkMode] = useState(false)
@@ -231,18 +215,49 @@ export default function LandingPage() {
     scrollToTop()
   }
 
+  const ScrollToTopButton = () => {
+    const [isVisible, setIsVisible] = useState(false);
+
+    // Show button when page is scrolled up to a certain distance
+    useEffect(() => {
+      const toggleVisibility = () => {
+        if (window.scrollY > 300) {
+          setIsVisible(true);
+        } else {
+          setIsVisible(false);
+        }
+      };
+
+      window.addEventListener("scroll", toggleVisibility);
+      return () => window.removeEventListener("scroll", toggleVisibility);
+    }, []);
+
+    // Scroll the page to the top
+    const scrollToTop = () => {
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth",
+      });
+    };
+
+    return (
+      isVisible && (
+        <Button
+          onClick={scrollToTop}
+          className="fixed bottom-8 right-8 p-3 shadow-lg"
+          variant="default" // Use shadcn button variants like "default", "outline", etc.
+          size="icon" // Use the size prop for appropriate button size
+        >
+          ↑
+        </Button>
+      )
+    );
+  };
 
   return (
     <div className={`min-h-screen ${darkMode ? 'dark' : ''}`}>
       <div className="bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100 min-h-screen">
-        <Button
-          className="fixed top-4 right-4 z-10"
-          variant="outline"
-          size="icon"
-          onClick={() => setDarkMode(!darkMode)}
-        >
-          {darkMode ? <Sun className="h-[1.2rem] w-[1.2rem]" /> : <Moon className="h-[1.2rem] w-[1.2rem]" />}
-        </Button>
+
 
         <header className="bg-white dark:bg-gray-800">
           <div className="max-w-6xl mx-auto px-4 py-6">
@@ -261,6 +276,9 @@ export default function LandingPage() {
                 </div>
               </div>
               <div className="flex space-x-4">
+                {/* <Button variant="ghost" size="icon">
+                  <PhoneCall className="h-5 w-5" />
+                </Button> */}
                 <Button variant="ghost" size="icon">
                   <Mail className="h-5 w-5" />
                 </Button>
@@ -269,6 +287,15 @@ export default function LandingPage() {
                 </Button>
                 <Button variant="ghost" size="icon">
                   <Linkedin className="h-5 w-5" />
+                </Button>
+                <Button
+                  // className="fixed top-4 right-4 z-10"
+                  // variant="outline"
+                  variant="ghost"
+                  size="icon"
+                  onClick={() => setDarkMode(!darkMode)}
+                >
+                  {darkMode ? <Sun className="h-[1.2rem] w-[1.2rem]" /> : <Moon className="h-[1.2rem] w-[1.2rem]" />}
                 </Button>
               </div>
             </div>
@@ -287,10 +314,23 @@ export default function LandingPage() {
           </div>
         </header>
 
-        <main className="max-w-6xl mx-auto px-4 py-8">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <main className="max-w-6xl mx-auto px-4 py-4">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {/* Left Side */}
-            <div className="md:col-span-2 space-y-8">
+            <div className="md:col-span-2 space-y-6">
+              {
+                activeFilter === 'All' &&
+                <Card>
+                  <CardHeader>
+                    <CardTitle>About Me</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-gray-600 dark:text-gray-300">
+                      As a medical doctor with a passion for technology, I bridge the gap between healthcare and software development. My unique background allows me to create innovative solutions that address real-world medical challenges, improving patient care and streamlining healthcare processes.
+                    </p>
+                  </CardContent>
+                </Card>
+              }
               {(activeFilter === 'All' || activeFilter === 'experience') && (
                 <Card>
                   <CardHeader>
@@ -309,7 +349,6 @@ export default function LandingPage() {
                             {job.title} at {job.company}
                             {index === 0 &&
                               <Badge className="ml-2 rounded-md">Latest</Badge>
-                              // <span className="bg-blue-100 text-blue-800 text-sm font-medium mr-2 px-2.5 py-0.5 rounded dark:bg-blue-900 dark:text-blue-300 ml-3">Latest</span>
                             }
                           </h3>
                           <time className="block mb-2 text-sm font-normal leading-none text-gray-400 dark:text-gray-500">{job.period}</time>
@@ -347,13 +386,16 @@ export default function LandingPage() {
                           <Card key={project.id}>
                             <CardContent className="p-4">
                               <div className="flex items-center space-x-4">
-                                <Image
-                                  src={project.image}
-                                  alt={project.title}
-                                  width={100}
-                                  height={100}
-                                  className="rounded-lg"
-                                />
+                                <div className="h-40 relative w-48"> {/* Adjust height to 96 as an example */}
+                                  <Image
+                                    src={project.image}
+                                    alt={project.title}
+                                    layout="fill"
+                                    objectFit="cover"
+                                    className="rounded-lg"
+                                  />
+                                </div>
+
                                 <div className="flex-1">
                                   <h3 className="text-xl font-semibold mb-2">{project.title}</h3>
                                   <p className="text-gray-600 dark:text-gray-300 mb-2">{project.description}</p>
@@ -374,11 +416,11 @@ export default function LandingPage() {
                         ))}
                     </div>
                   </CardContent>
-                  <CardFooter>
+                  {activeFilter === 'All' && <CardFooter>
                     <Button onClick={() => viewMoreHandler("projects")} variant="outline" className="w-full">
                       View More Projects <ChevronRight className="ml-2 h-4 w-4" />
                     </Button>
-                  </CardFooter>
+                  </CardFooter>}
                 </Card>
               )}
 
@@ -408,11 +450,11 @@ export default function LandingPage() {
                       ))}
                     </div>
                   </CardContent>
-                  <CardFooter>
+                  {activeFilter === 'All' && <CardFooter>
                     <Button onClick={() => viewMoreHandler("blog")} variant="outline" className="w-full">
                       View More Blog Posts <ChevronRight className="ml-2 h-4 w-4" />
                     </Button>
-                  </CardFooter>
+                  </CardFooter>}
                 </Card>
               )}
 
@@ -458,11 +500,11 @@ export default function LandingPage() {
                         ))}
                     </div>
                   </CardContent>
-                  <CardFooter>
+                  {activeFilter === 'All' && <CardFooter>
                     <Button onClick={() => viewMoreHandler("products")} variant="outline" className="w-full">
                       View More Products <ChevronRight className="ml-2 h-4 w-4" />
                     </Button>
-                  </CardFooter>
+                  </CardFooter>}
                 </Card>
               )}
 
@@ -488,11 +530,18 @@ export default function LandingPage() {
                       {certifications
                         .filter(cert => certFilter === 'All' || cert.type === certFilter)
                         .map((cert) => (
-                          <li key={cert.name} className="flex items-center">
-                            <svg className="w-4 h-4 mr-2 text-green-500 dark:text-green-400" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
-                              <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd"></path>
-                            </svg>
-                            <span>{cert.name} <span className="text-gray-500 dark:text-gray-400">({cert.type})</span> - <span className="text-gray-500 dark:text-gray-400">{cert.organization}</span></span>
+                          <li key={cert.name} className="flex items-start">
+                            {/* Consistent Checkmark Size */}
+                            <Check size={16} className="mt-2 mr-2 text-green-500 dark:text-green-400 flex-shrink-0" />
+                            <span>
+                              {cert.name}
+                              <span className="wrap text-gray-500 dark:text-gray-400">
+                                <Badge variant={"secondary"} className='mx-2 rounded-md'>{cert.type}</Badge>
+                                <Badge variant={"outline"} className='rounded-md'>{cert.organization}</Badge>
+                                {/* ({cert.type})</span> - <span className="text-gray-500 dark:text-gray-400">{cert.organization} */}
+
+                              </span>
+                            </span>
                           </li>
                         ))}
                     </ul>
@@ -538,7 +587,7 @@ export default function LandingPage() {
                               <span className="text-base font-medium text-gray-700 dark:text-gray-200">{skill.name}</span>
                               <span className="text-sm font-medium text-gray-500 dark:text-gray-400">{skill.level}%</span>
                             </div>
-                            <Progress value={skill.level} className="w-full h-2.5 rounded-full" />
+                            <Progress value={skill.level} className="w-full h-2 rounded-md" />
                           </div>
                         ))}
                     </div>
@@ -548,8 +597,8 @@ export default function LandingPage() {
             </div>
 
             {/* Right Side */}
-            <div className="space-y-8">
-              <Card>
+            <div className="space-y-6">
+              {/* <Card>
                 <CardHeader>
                   <CardTitle>About Me</CardTitle>
                 </CardHeader>
@@ -558,7 +607,7 @@ export default function LandingPage() {
                     As a medical doctor with a passion for technology, I bridge the gap between healthcare and software development. My unique background allows me to create innovative solutions that address real-world medical challenges, improving patient care and streamlining healthcare processes.
                   </p>
                 </CardContent>
-              </Card>
+              </Card> */}
 
               <Card>
                 <CardHeader>
@@ -610,18 +659,43 @@ export default function LandingPage() {
                   </div>
                 </CardHeader>
                 <CardContent>
-                  <ul className="space-y-2">
+                  <div className="relative border-l border-gray-200 dark:border-gray-700 ml-3">
+                    {/* <ul className="space-y-2 grid "> */}
                     {awards
                       .filter(award => awardFilter === 'All' || award.type === awardFilter)
-                      .map((award) => (
-                        <li key={award.name} className="flex items-start">
-                          <svg className="mt-2 w-4 h-4 mr-2 text-yellow-500 dark:text-yellow-400" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371.26.951.95l-3.293 1.07a1 1 0 000 1.902l3.293 1.07c.41.138.55.57.5.951h-3.462a1 1 0 00-.951.95l-1.07 3.292c-.299.921-.901.921-1.199 0l-1.07-3.292a1 1 0 00-.951-.69h-3.462c-.969 0-1.371-.26-.951-.95l3.293-1.07a1 1 0 000-1.902l-3.293-1.07c-.41-.138-.55-.57-.5-.951h3.462a1 1 0 00.951-.95l1.07-3.292c.299-.921.901-.921 1.199 0z" />
-                          </svg>
-                          <span>{award.name} <span className="text-gray-500 dark:text-gray-400">({award.type})</span></span>
-                        </li>
+                      .map((award, index) => (
+                        <div key={award.id} className="mb-10 ml-6">
+                          <span className="absolute flex items-center p-1 justify-center w-6 h-6 rounded-full -left-3 ring-4 ring-red-400 bg-red-200">
+                            <AwardIcon />
+                          </span>
+                          <h3 className="flex items-center mb-1 text-lg font-semibold text-gray-900 dark:text-white">
+                            {award.name}
+                          </h3>
+                          <div>
+                            {/* <Badge className="rounded-md" variant={"outline"}>{award.period}</Badge> */}
+                            {/* <span>{award.period}</span> */}
+                          </div>
+                          <time className="block mb-2 text-sm font-normal leading-none text-gray-400 dark:text-gray-500">{award.period}</time>
+                          {awardFilter === 'All' && (
+                            <Badge className="px-2 mr-2 rounded-md" variant={award.type === "National" ? "secondary" : "default"}>
+                              {award.type}
+                            </Badge>
+                          )}
+                          {index === 0 && <Badge variant={"default"} className="px-2 rounded-md">Latest</Badge>}
+                        </div>
+                        // <li key={award.name} className="flex items-start">
+                        //   <svg className="mt-2 w-4 h-4 mr-2 text-yellow-500 dark:text-yellow-400" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                        //     <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371.26.951.95l-3.293 1.07a1 1 0 000 1.902l3.293 1.07c.41.138.55.57.5.951h-3.462a1 1 0 00-.951.95l-1.07 3.292c-.299.921-.901.921-1.199 0l-1.07-3.292a1 1 0 00-.951-.69h-3.462c-.969 0-1.371-.26-.951-.95l3.293-1.07a1 1 0 000-1.902l-3.293-1.07c-.41-.138-.55-.57-.5-.951h3.462a1 1 0 00.951-.95l1.07-3.292c.299-.921.901-.921 1.199 0z" />
+                        //   </svg>
+                        //   <span>{award.name}
+                        //     {awardFilter === 'All' && <Badge className="ml-1 px-2 rounded-md" variant={award.type === "National" ? "secondary" : "default"} >
+                        //       {award.type}
+                        //     </Badge>}
+                        //   </span>
+                        // </li>
                       ))}
-                  </ul>
+                    {/* </ul> */}
+                  </div>
                 </CardContent>
               </Card>
 
@@ -631,6 +705,7 @@ export default function LandingPage() {
               </Button>
             </div>
           </div>
+          <ScrollToTopButton />
         </main>
       </div>
     </div>
