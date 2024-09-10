@@ -6,7 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardFooter } from "@/componen
 import { Badge } from "@/components/ui/badge"
 import CalendlyEmbed from "@/components/ui/CalendlyEmbed"
 import Image from 'next/image'
-import { Moon, Sun, Mail, Github, Linkedin, Calendar, ChevronRight, Eye, Code, PhoneCall, Check, AwardIcon, GraduationCap } from 'lucide-react'
+import { Moon, Sun, Mail, Github, Linkedin, Calendar, ChevronRight, Eye, Code, PhoneCall, Check, AwardIcon, GraduationCap, X } from 'lucide-react'
 import { Progress } from './ui/progress'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from './ui/tooltip'
 
@@ -288,6 +288,7 @@ const tools = [
 const profileImage = "/./assets/images/profile-image.jpg";
 const urls = {
   phone: "tel:+2126",
+  x: "https://x.com/younes_ammari99",
   email: "mailto:dev.younes.ammari@gmail.com",
   github: "https://github.com/younes-ammari?subject=Collaboration%20Opportunity%20with%20Younes%20Ammari",
   linkedIn: "https://www.linkedin.com/in/younes-ammari/",
@@ -468,6 +469,11 @@ export default function LandingPage() {
                     icon={<Github className="h-5 w-5" />}
                     tooltipText="Visit GitHub"
                     onClick={() => window.open(urls.github, "_blank")}
+                  />
+                  <TooltipButton
+                    icon={<X className="h-5 w-5" />}
+                    tooltipText="Connect on X"
+                    onClick={() => window.open(urls.x, "_blank")}
                   />
                   <TooltipButton
                     icon={<Linkedin className="h-5 w-5" />}

@@ -2,13 +2,15 @@
 const nextConfig = {
   reactStrictMode: true,
   images: {
+    // unoptimized: true, // Disable image optimization
     remotePatterns: [
       {
-        protocol: 'https', // Allow only HTTPS protocol for security
-        hostname: '**',    // Match any domain
+        protocol: 'https',
+        hostname: '**',
       },
     ],
   },
+  // output: 'export', // Enable static export
 };
 
 export default nextConfig;

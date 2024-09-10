@@ -18,7 +18,7 @@ const CalendlyEmbed = ({ url }) => {
       <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet"></link>
       <meta name="color-scheme" content="light dark" />
       <div
-        class="calendly-inline-widget "
+        className="calendly-inline-widget "
         data-url={url}
         data-resize="true"
         style={{ minHeight: "650px", width: "100%", backgroundColor: "transparent", colorScheme: "dark" }}
