@@ -1,16 +1,17 @@
 'use client'
 
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect, useRef, useCallback } from 'react'
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
+import CalendlyEmbed from "@/components/ui/CalendlyEmbed"
 import Image from 'next/image'
 import { Moon, Sun, Mail, Github, Linkedin, Calendar, ChevronRight, Eye, Code, PhoneCall, Check, AwardIcon, GraduationCap } from 'lucide-react'
 import { Progress } from './ui/progress'
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from './ui/tooltip'
 
 
-const placeholderImage = "https://i.sstatic.net/y9DpT.jpg"
-
+const placeholderImage = "https://i.sstatic.net/y9DpT.jpg";
 const educations = [
   {
     id: 1,
@@ -19,8 +20,7 @@ const educations = [
     period: "Sep 2017 - Aug 2024",
     description: "Completed the Doctor of Medicine program with a focus on general medicine. Gained comprehensive knowledge and practical experience in diagnosing and treating a wide range of medical conditions."
   },
-]
-
+];
 const workExperience = [
   {
     id: 1,
@@ -51,7 +51,6 @@ const workExperience = [
     description: "Developed VAIP - 'Virtual AI Patient' using generative AI. Simulated realistic patient interactions for medical training.",
   }
 ];
-
 const projects = [
   {
     title: "MedConsult - Mobile Application",
@@ -134,7 +133,6 @@ const projects = [
     category: "Web",
   },
 ];
-
 const blogPosts = [
   {
     id: 1,
@@ -158,7 +156,6 @@ const blogPosts = [
     url: "google.com",
   }
 ];
-
 const products = [
   {
     id: 1,
@@ -193,25 +190,22 @@ const products = [
     url: "google.com",
   }
 ];
-
-
 const skills = [
-  { name: "Clinical Assessment", level: 90, type: "Clinical" },
-  { name: "Patient Care", level: 85, type: "Clinical" },
-  { name: "Medical Procedures", level: 83, type: "Clinical" },
-  { name: "Interpersonal Skills", level: 75, type: "Clinical" },
   { name: "Python", level: 95, type: "Technical" },
   { name: "React", level: 89, type: "Technical" },
   { name: "Node.js", level: 80, type: "Technical" },
   { name: "Machine Learning", level: 65, type: "Technical" },
   { name: "UI/UX Design", level: 70, type: "Technical" },
+  { name: "Clinical Assessment", level: 90, type: "Clinical" },
+  { name: "Patient Care", level: 85, type: "Clinical" },
+  { name: "Medical Procedures", level: 83, type: "Clinical" },
+  { name: "Interpersonal Skills", level: 75, type: "Clinical" },
   { name: "Communication", level: 92, type: "Soft" },
   { name: "Problem-solving", level: 94, type: "Soft" },
   { name: "Leadership", level: 82, type: "Soft" },
   { name: "Teamwork", level: 91, type: "Soft" },
   { name: "Flexibility", level: 77, type: "Soft" },
 ];
-
 const certifications = [
   { name: "Full Stack Web Development", organization: "Udacity", type: "Technical" },
   { name: "Machine Learning", organization: "Coursera", type: "Technical" },
@@ -231,7 +225,6 @@ const certifications = [
   { name: "Africa Code Week Workshop", organization: "World Learning (STEAM days)", type: "Technical" },
   { name: "Soft Skills Training", organization: "Souf Academy", type: "Soft" },
 ];
-
 const awards = [
   { id: 1, name: "Top 5 Best Projects in Generative AI Hackathon (Virtual AI Patient)", type: "International", period: "2024" },
   { id: 2, name: "Top 60 projects among 222 in Hajj & Umrah Challenge (Mataa project)", type: "International", period: "2023" },
@@ -240,7 +233,6 @@ const awards = [
   { id: 5, name: "1st place at TAHADIGIMACT Hackathon", type: "National", period: "2020" },
   { id: 6, name: "2nd place at Startup Weekend Sidi Bel-Abbes Competition", type: "National", period: "2019" },
 ];
-
 const tools = [
   "VS Code",
   "PyCharm",
@@ -255,16 +247,31 @@ const tools = [
   "Tamagui",
   "shadcn",
 ];
-
 const profileImage = "/./assets/images/profile-image.jpg";
+const urls = {
+  phone: "tel:+2126",
+  email: "mailto:dev.younes.ammari@gmail.com",
+  github: "https://github.com/younes-ammari?subject=Collaboration%20Opportunity%20with%20Younes%20Ammari",
+  linkedIn: "https://www.linkedin.com/in/younes-ammari/",
+};
+const filterButtons = [
+  { id: 'All', label: 'All' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'products', label: 'Products' },
+  { id: 'blog', label: 'Blog' },
+  { id: 'certificats', label: 'Certificats' },
+  { id: 'skills', label: 'Skills' },
+];
 
 
 // Utility functions to get unique categories
-const getUniqueCategories = (data: any, key: string) => {
-  const categories = data.map(item => item[key]);
-  return ['All', ...new Set(categories)];
+const getUniqueCategories = (data: any[], key: string): string[] => {
+  const categories = data.map((item: any) => item[key]);
+  const uniqueCategories = Array.from(new Set(categories)); // Convert Set to Array
+  // const shuffledCategories = uniqueCategories.sort(() => Math.random() - 0.5); // Shuffle categories randomly
+  return ['All', ...uniqueCategories];
 };
-
 
 export default function LandingPage() {
   const [darkMode, setDarkMode] = useState(false)
@@ -283,15 +290,7 @@ export default function LandingPage() {
     }
   }, [darkMode])
 
-  const filterButtons = [
-    { id: 'All', label: 'All' },
-    { id: 'experience', label: 'Experience' },
-    { id: 'projects', label: 'Projects' },
-    { id: 'products', label: 'Products' },
-    { id: 'blog', label: 'Blog' },
-    { id: 'certificats', label: 'Certificats' },
-    { id: 'skills', label: 'Skills' },
-  ]
+
 
   // Dynamic categories
   const projectCategories = getUniqueCategories(projects, 'category');
@@ -299,6 +298,14 @@ export default function LandingPage() {
   const skillCategories = getUniqueCategories(skills, 'type');
   const certCategories = getUniqueCategories(certifications, 'type');
   const awardCategories = getUniqueCategories(awards, 'type');
+
+  // calendly url
+  const [calendlyUrl, setCalendlyUrl] = useState('https://calendly.com/dev-younes-ammari/30min?hide_gdpr_banner=1&primary_color=000000')
+
+  useEffect(() => {
+    const newUrl = `https://calendly.com/dev-younes-ammari/30min?hide_gdpr_banner=1&primary_color=000000${darkMode ? "&background_color=000000&text_color=FFFFFF" : ""}`
+    setCalendlyUrl(newUrl)
+  }, [darkMode])
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' })
@@ -347,371 +354,421 @@ export default function LandingPage() {
     );
   };
 
+  const TooltipButton = ({ icon, tooltipText, onClick }: any) => {
+    return (
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <Button variant="ghost" size="icon" onClick={onClick}>
+            {icon}
+          </Button>
+        </TooltipTrigger>
+        <TooltipContent>
+          <p>{tooltipText}</p>
+        </TooltipContent>
+      </Tooltip>
+    );
+  };
+
+  const scrollToId = (id: string) => {
+    const element = document.getElementById(id);
+    if (element) {
+      element.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
+  const CalendlyEmbedCard = useCallback(() => {
+    return (
+      <CalendlyEmbed url={`https://calendly.com/dev-younes-ammari/30min?hide_gdpr_banner=1${darkMode ? "&primary_color=FFFFFF&background_color=030712&text_color=FFFFFF" : "&primary_color=000000"}`} />
+    )
+  }, [darkMode])
+
   return (
-    <div className={`min-h-screen ${darkMode ? 'dark' : ''}`}>
-      <div className="bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100 min-h-screen">
-
-
-        <header className="bg-white dark:bg-gray-800">
-          <div className="max-w-6xl mx-auto px-4 py-6">
-            <div className="flex items-center justify-between mb-6">
-              <div className="flex items-center">
-                <Image
-                  src={profileImage}
-                  alt="Profile"
-                  width={100}
-                  height={100}
-                  className="rounded-full mr-4"
-                />
-                <div>
-                  <h1 className="text-3xl font-bold">Younes AMMARI</h1>
-                  <p className="text-xl text-gray-600 dark:text-gray-300">Medical Doctor & Full Stack Developer</p>
+    <TooltipProvider>
+      <div className={`min-h-screen ${darkMode ? 'dark' : ''}`}>
+        <div className="bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100 min-h-screen">
+          <header className="bg-white dark:bg-gray-800">
+            <div className="max-w-6xl mx-auto px-4 py-6">
+              <div className="flex flex-col sm:flex-row items-center justify-between mb-6 space-y-4 sm:space-y-0">
+                {/* Profile Image and Info */}
+                <div className="flex items-center flex-wrap justify-center sm:justify-start text-center sm:text-left">
+                  <Image
+                    src={profileImage}
+                    alt="Profile"
+                    width={80}  // Adjust width for smaller screens
+                    height={80} // Adjust height for smaller screens
+                    className="h-[8rem] w-[8rem] rounded-full mr-4"
+                  />
+                  <div>
+                    <h1 className="text-2xl sm:text-3xl font-bold">Younes AMMARI</h1>
+                    <p className="text-lg sm:text-xl text-gray-600 dark:text-gray-300">
+                      Medical Doctor & Full Stack Developer
+                    </p>
+                  </div>
                 </div>
-              </div>
-              <div className="flex space-x-4">
-                {/* <Button variant="ghost" size="icon">
+
+                {/* Buttons */}
+                <div className="flex space-x-2 sm:space-x-4 flex-wrap justify-center">
+                  {/* Social and Mode Switch Buttons */}
+                  {/* <Button variant="ghost" size="icon" onClick={() => window.open(urls.phone, '_blank')}>
                   <PhoneCall className="h-5 w-5" />
                 </Button> */}
-                <Button variant="ghost" size="icon">
-                  <Mail className="h-5 w-5" />
-                </Button>
-                <Button variant="ghost" size="icon">
-                  <Github className="h-5 w-5" />
-                </Button>
-                <Button variant="ghost" size="icon">
-                  <Linkedin className="h-5 w-5" />
-                </Button>
-                <Button
-                  // className="fixed top-4 right-4 z-10"
-                  // variant="outline"
-                  variant="ghost"
-                  size="icon"
-                  onClick={() => setDarkMode(!darkMode)}
-                >
-                  {darkMode ? <Sun className="h-[1.2rem] w-[1.2rem]" /> : <Moon className="h-[1.2rem] w-[1.2rem]" />}
-                </Button>
+                  <TooltipButton
+                    icon={<Calendar className="h-5 w-5" />}
+                    tooltipText="Book a meeting"
+                    onClick={() => scrollToId("book_meeting")}
+                  />
+                  {/* <!-- Calendly link widget begin --> */}
+
+                  {/* <CalendlyEmbed url="https://calendly.com/dev-younes-ammari/30min?hide_gdpr_banner=1" /> */}
+
+                  <TooltipButton
+                    icon={<Mail className="h-5 w-5" />}
+                    tooltipText="Send Email"
+                    onClick={() => window.open(urls.email, "_blank")}
+                  />
+                  <TooltipButton
+                    icon={<Github className="h-5 w-5" />}
+                    tooltipText="Visit GitHub"
+                    onClick={() => window.open(urls.github, "_blank")}
+                  />
+                  <TooltipButton
+                    icon={<Linkedin className="h-5 w-5" />}
+                    tooltipText="Connect on LinkedIn"
+                    onClick={() => window.open(urls.linkedIn, "_blank")}
+                  />
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    onClick={() => setDarkMode(!darkMode)}
+                  >
+                    {darkMode ? <Sun className="h-[1.2rem] w-[1.2rem]" /> : <Moon className="h-[1.2rem] w-[1.2rem]" />}
+                  </Button>
+                </div>
+              </div>
+
+              {/* Filter Buttons */}
+              <div className="flex space-x-2 overflow-x-auto pb-2 justify-center sm:justify-start">
+                {filterButtons.map((button, index) => (
+                  <Button
+                    key={button.id}
+                    variant={activeFilter === button.id ? "default" : "outline"}
+                    onClick={() => setActiveFilter(button.id)}
+                    size="sm"
+                  >
+                    {button.label}
+                  </Button>
+                ))}
               </div>
             </div>
-            <div className="flex space-x-2 overflow-x-auto pb-2">
-              {filterButtons.map((button, index) => (
-                <Button
-                  key={button.id}
-                  variant={activeFilter === button.id ? "default" : "outline"}
-                  onClick={() => setActiveFilter(button.id)}
-                  size="sm"
-                >
-                  {button.label}
-                </Button>
-              ))}
-            </div>
-          </div>
-        </header>
+          </header>
 
-        <main className="max-w-6xl mx-auto px-4 py-4">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {/* Left Side */}
-            <div className="md:col-span-2 space-y-6">
-              {
-                activeFilter === 'All' &&
-                <>
+
+          <main className="max-w-6xl mx-auto px-4 py-4 pb-16 ">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {/* Left Side */}
+              <div className="md:col-span-2 space-y-6">
+                {
+                  activeFilter === 'All' &&
+                  <>
+                    <Card>
+                      <CardHeader>
+                        <CardTitle>About Me</CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                        <p className="text-gray-600 dark:text-gray-300">
+                          As a medical doctor with a passion for technology, I bridge the gap between healthcare and software development. My unique background allows me to create innovative solutions that address real-world medical challenges, improving patient care and streamlining healthcare processes.
+                        </p>
+                      </CardContent>
+                    </Card>
+
+                    <Card>
+                      <CardHeader>
+                        <CardTitle>Education</CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                        <div className="relative border-l border-gray-200 dark:border-gray-700 ml-3">
+                          {educations.map((education, index) => (
+                            <div key={index} className="mb-10 ml-6">
+                              <span className="p-1 absolute flex items-center justify-center w-6 h-6 bg-blue-100 rounded-full -left-3 ring-2 ring-white dark:ring-gray-900 dark:bg-blue-900">
+                                <GraduationCap />
+                              </span>
+                              <h3 className="flex items-center mb-1 text-lg font-semibold text-gray-900 dark:text-white">
+                                {education.title} at {education.institution}
+                              </h3>
+                              <time className="block mb-2 text-sm font-normal leading-none text-gray-400 dark:text-gray-500">{education.period}</time>
+                              <p className="mb-4 text-base font-normal text-gray-500 dark:text-gray-400">{education.description}</p>
+                            </div>
+                          ))}
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </>
+                }
+                {(activeFilter === 'All' || activeFilter === 'experience') && (
                   <Card>
                     <CardHeader>
-                      <CardTitle>About Me</CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                      <p className="text-gray-600 dark:text-gray-300">
-                        As a medical doctor with a passion for technology, I bridge the gap between healthcare and software development. My unique background allows me to create innovative solutions that address real-world medical challenges, improving patient care and streamlining healthcare processes.
-                      </p>
-                    </CardContent>
-                  </Card>
-
-                  <Card>
-                    <CardHeader>
-                      <CardTitle>Education</CardTitle>
+                      <CardTitle>Work Experience</CardTitle>
                     </CardHeader>
                     <CardContent>
                       <div className="relative border-l border-gray-200 dark:border-gray-700 ml-3">
-                        {educations.map((education, index) => (
-                          <div key={index} className="mb-10 ml-6">
-                            <span className="p-1 absolute flex items-center justify-center w-6 h-6 bg-blue-100 rounded-full -left-3 ring-2 ring-white dark:ring-gray-900 dark:bg-blue-900">
-                              <GraduationCap />
+                        {workExperience.map((job, index) => (
+                          <div key={job.id} className="mb-10 ml-6">
+                            <span className="absolute flex items-center justify-center w-6 h-6 bg-blue-100 rounded-full -left-3 ring-2 ring-white dark:ring-gray-900 dark:bg-blue-900">
+                              <svg aria-hidden="true" className="w-3 h-3 text-blue-800 dark:text-blue-300" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                <path fillRule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clipRule="evenodd"></path>
+                              </svg>
                             </span>
                             <h3 className="flex items-center mb-1 text-lg font-semibold text-gray-900 dark:text-white">
-                              {education.title} at {education.institution}
+                              {job.title} at {job.company}
+                              {index === 0 &&
+                                <Badge className="ml-2 rounded-md">Latest</Badge>
+                              }
                             </h3>
-                            <time className="block mb-2 text-sm font-normal leading-none text-gray-400 dark:text-gray-500">{education.period}</time>
-                            <p className="mb-4 text-base font-normal text-gray-500 dark:text-gray-400">{education.description}</p>
+                            <time className="block mb-2 text-sm font-normal leading-none text-gray-400 dark:text-gray-500">{job.period}</time>
+                            <p className="mb-4 text-base font-normal text-gray-500 dark:text-gray-400">{job.description}</p>
                           </div>
                         ))}
                       </div>
                     </CardContent>
                   </Card>
-                </>
-              }
-              {(activeFilter === 'All' || activeFilter === 'experience') && (
-                <Card>
-                  <CardHeader>
-                    <CardTitle>Work Experience</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="relative border-l border-gray-200 dark:border-gray-700 ml-3">
-                      {workExperience.map((job, index) => (
-                        <div key={job.id} className="mb-10 ml-6">
-                          <span className="absolute flex items-center justify-center w-6 h-6 bg-blue-100 rounded-full -left-3 ring-2 ring-white dark:ring-gray-900 dark:bg-blue-900">
-                            <svg aria-hidden="true" className="w-3 h-3 text-blue-800 dark:text-blue-300" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
-                              <path fillRule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clipRule="evenodd"></path>
-                            </svg>
-                          </span>
-                          <h3 className="flex items-center mb-1 text-lg font-semibold text-gray-900 dark:text-white">
-                            {job.title} at {job.company}
-                            {index === 0 &&
-                              <Badge className="ml-2 rounded-md">Latest</Badge>
-                            }
-                          </h3>
-                          <time className="block mb-2 text-sm font-normal leading-none text-gray-400 dark:text-gray-500">{job.period}</time>
-                          <p className="mb-4 text-base font-normal text-gray-500 dark:text-gray-400">{job.description}</p>
-                        </div>
-                      ))}
-                    </div>
-                  </CardContent>
-                </Card>
-              )}
+                )}
 
-              {(activeFilter === 'All' || activeFilter === 'projects') && (
-                <Card>
-                  <CardHeader>
-                    <CardTitle>Projects</CardTitle>
-                    <div className="flex space-x-2 mt-2">
-                      {projectCategories.map((category) => (
-                        <Button
-                          key={category}
-                          variant={projectFilter === category ? "default" : "outline"}
-                          onClick={() => setProjectFilter(category)}
-                          size="sm"
-                        >
-                          {category}
-                        </Button>
-                      ))}
-                    </div>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="grid gap-4">
-                      {projects
-                        .filter(project => projectFilter === 'All' || project.category === projectFilter)
-                        .slice(0, activeFilter === 'All' ? 3 : undefined)
-                        .map((project, index) => (
-                          <Card key={index}>
-                            <CardContent className="p-4">
-                              <div className="flex items-center space-x-4">
-                                {project.image && (
-                                  <div className="h-40 relative w-48"> {/* Adjust height to 96 as an example */}
-                                    <Image
-                                      src={project.image}
-                                      alt={project.title}
-                                      layout="fill"
-                                      objectFit="cover"
-                                      className="rounded-lg"
-                                    />
-                                  </div>
-                                )}
+                {(activeFilter === 'All' || activeFilter === 'projects') && (
+                  <Card>
+                    <CardHeader>
+                      <CardTitle>Projects</CardTitle>
+                      <div className="flex space-x-2 mt-2">
+                        {projectCategories.map((category) => (
+                          <Button
+                            key={category}
+                            variant={projectFilter === category ? "default" : "outline"}
+                            onClick={() => setProjectFilter(category)}
+                            size="sm"
+                          >
+                            {category}
+                          </Button>
+                        ))}
+                      </div>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="grid gap-4">
+                        {projects
+                          .filter(project => projectFilter === 'All' || project.category === projectFilter)
+                          .slice(0, activeFilter === 'All' ? 3 : undefined)
+                          .map((project, index) => (
+                            <Card key={index}>
+                              <CardContent className="p-4">
+                                <div className="flex items-center space-x-4">
+                                  {project.image && (
+                                    <div className="h-40 relative w-48"> {/* Adjust height to 96 as an example */}
+                                      <Image
+                                        src={project.image}
+                                        alt={project.title}
+                                        layout="fill"
+                                        objectFit="cover"
+                                        className="rounded-lg"
+                                      />
+                                    </div>
+                                  )}
 
-                                <div className="flex-1">
-                                  <h3 className="text-xl font-semibold mb-2">{project.title}</h3>
-                                  <p className="text-gray-600 dark:text-gray-300 mb-2">{project.description}</p>
-                                  <div className="flex items-center space-x-2">
-                                    {project.url && (
-                                      <Button size="sm" onClick={() => window.open(project.url, '_blank')} >
-                                        <Eye className="mr-2 h-4 w-4" /> View
-                                      </Button>
-                                    )}
-                                    {project.sourceCode && (
-                                      <Button size="sm" variant="outline" onClick={() => window.open(project.sourceCode, '_blank')} >
-                                        <Code className="mr-2 h-4 w-4" /> Source
-                                      </Button>
-                                    )}
+                                  <div className="flex-1">
+                                    <h3 className="text-xl font-semibold mb-2">{project.title}</h3>
+                                    <p className="text-gray-600 dark:text-gray-300 mb-2">{project.description}</p>
+                                    <div className="flex items-center space-x-2">
+                                      {project.url && (
+                                        <Button size="sm" onClick={() => window.open(project.url, '_blank')} >
+                                          <Eye className="mr-2 h-4 w-4" /> View
+                                        </Button>
+                                      )}
+                                      {project.sourceCode && (
+                                        <Button size="sm" variant="outline" onClick={() => window.open(project.sourceCode, '_blank')} >
+                                          <Code className="mr-2 h-4 w-4" /> Source
+                                        </Button>
+                                      )}
+                                    </div>
                                   </div>
                                 </div>
-                              </div>
-                            </CardContent>
-                          </Card>
-                        ))}
-                    </div>
-                  </CardContent>
-                  {activeFilter === 'All' && <CardFooter>
-                    <Button onClick={() => viewMoreHandler("projects")} variant="outline" className="w-full">
-                      View More Projects <ChevronRight className="ml-2 h-4 w-4" />
-                    </Button>
-                  </CardFooter>}
-                </Card>
-              )}
+                              </CardContent>
+                            </Card>
+                          ))}
+                      </div>
+                    </CardContent>
+                    {activeFilter === 'All' && <CardFooter>
+                      <Button onClick={() => viewMoreHandler("projects")} variant="outline" className="w-full">
+                        View More Projects <ChevronRight className="ml-2 h-4 w-4" />
+                      </Button>
+                    </CardFooter>}
+                  </Card>
+                )}
 
-              {(activeFilter === 'All' || activeFilter === 'blog') && (
-                <Card>
-                  <CardHeader>
-                    <CardTitle>Blog Posts</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="grid gap-4">
-                      {blogPosts
-                        .slice(0, activeFilter === 'All' ? 3 : undefined)
-                        .map((post, index) => (
-                          <Card key={index} style={{ cursor: 'pointer' }}>
-                            {post.image && (
-                              <Image
-                                src={post.image}
-                                alt={post.title}
-                                width={400}
-                                height={200}
-                                className="w-full h-48 object-cover"
-                              />
-                            )}
-                            <CardContent onClick={() => window.open(post.url, '_blank')} className="p-4">
-                              <h3 className="text-xl font-semibold mb-2">{post.title}</h3>
-                              <p className="text-gray-600 dark:text-gray-300">{post.description}</p>
-                            </CardContent>
-                          </Card>
-                        ))}
-                    </div>
-                  </CardContent>
-                  {activeFilter === 'All' && <CardFooter>
-                    <Button onClick={() => viewMoreHandler("blog")} variant="outline" className="w-full">
-                      View More Blog Posts <ChevronRight className="ml-2 h-4 w-4" />
-                    </Button>
-                  </CardFooter>}
-                </Card>
-              )}
-
-              {(activeFilter === 'All' || activeFilter === 'products') && (
-                <Card>
-                  <CardHeader>
-                    <CardTitle>Products</CardTitle>
-                    <div className="flex space-x-2 mt-2">
-                      {productCategories.map((category) => (
-                        <Button
-                          key={category}
-                          variant={productFilter === category ? "default" : "outline"}
-                          onClick={() => setProductFilter(category)}
-                          size="sm"
-                        >
-                          {category}
-                        </Button>
-                      ))}
-                    </div>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="grid gap-4">
-                      {products
-                        .filter(product => productFilter === 'All' || product.category === productFilter)
-                        .slice(0, activeFilter === 'All' ? 3 : undefined)
-                        .map((product, index) => (
-                          <Card style={{ cursor: 'pointer' }} key={index} onClick={() => window.open(product.url, '_blank')}>
-                            <CardContent className="p-4">
-                              <div className="flex items-center space-x-4">
+                {(activeFilter === 'All' || activeFilter === 'blog') && (
+                  <Card>
+                    <CardHeader>
+                      <CardTitle>Blog Posts</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="grid gap-4">
+                        {blogPosts
+                          .slice(0, activeFilter === 'All' ? 3 : undefined)
+                          .map((post, index) => (
+                            <Card key={index} style={{ cursor: 'pointer' }}>
+                              {post.image && (
                                 <Image
-                                  src={product.image}
-                                  alt={product.title}
-                                  width={100}
-                                  height={100}
-                                  className="rounded-lg"
+                                  src={post.image}
+                                  alt={post.title}
+                                  width={400}
+                                  height={200}
+                                  className="w-full h-48 object-cover"
                                 />
-                                <div>
-                                  <h3 className="text-xl font-semibold mb-2">{product.title}</h3>
-                                  <p className="text-gray-600 dark:text-gray-300">{product.description}</p>
+                              )}
+                              <CardContent onClick={() => window.open(post.url, '_blank')} className="p-4">
+                                <h3 className="text-xl font-semibold mb-2">{post.title}</h3>
+                                <p className="text-gray-600 dark:text-gray-300">{post.description}</p>
+                              </CardContent>
+                            </Card>
+                          ))}
+                      </div>
+                    </CardContent>
+                    {activeFilter === 'All' && <CardFooter>
+                      <Button onClick={() => viewMoreHandler("blog")} variant="outline" className="w-full">
+                        View More Blog Posts <ChevronRight className="ml-2 h-4 w-4" />
+                      </Button>
+                    </CardFooter>}
+                  </Card>
+                )}
+
+                {(activeFilter === 'All' || activeFilter === 'products') && (
+                  <Card>
+                    <CardHeader>
+                      <CardTitle>Products</CardTitle>
+                      <div className="flex space-x-2 mt-2">
+                        {productCategories.map((category) => (
+                          <Button
+                            key={category}
+                            variant={productFilter === category ? "default" : "outline"}
+                            onClick={() => setProductFilter(category)}
+                            size="sm"
+                          >
+                            {category}
+                          </Button>
+                        ))}
+                      </div>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="grid gap-4">
+                        {products
+                          .filter(product => productFilter === 'All' || product.category === productFilter)
+                          .slice(0, activeFilter === 'All' ? 3 : undefined)
+                          .map((product, index) => (
+                            <Card style={{ cursor: 'pointer' }} key={index} onClick={() => window.open(product.url, '_blank')}>
+                              <CardContent className="p-4">
+                                <div className="flex items-center space-x-4">
+                                  <Image
+                                    src={product.image}
+                                    alt={product.title}
+                                    width={100}
+                                    height={100}
+                                    className="rounded-lg"
+                                  />
+                                  <div>
+                                    <h3 className="text-xl font-semibold mb-2">{product.title}</h3>
+                                    <p className="text-gray-600 dark:text-gray-300">{product.description}</p>
+                                  </div>
                                 </div>
-                              </div>
-                            </CardContent>
-                          </Card>
+                              </CardContent>
+                            </Card>
+                          ))}
+                      </div>
+                    </CardContent>
+                    {activeFilter === 'All' && <CardFooter>
+                      <Button onClick={() => viewMoreHandler("products")} variant="outline" className="w-full">
+                        View More Products <ChevronRight className="ml-2 h-4 w-4" />
+                      </Button>
+                    </CardFooter>}
+                  </Card>
+                )}
+
+                {(activeFilter === 'All' || activeFilter === 'certificats') && (
+                  <Card>
+                    <CardHeader>
+                      <CardTitle>Certifications & Courses</CardTitle>
+                      <div className="flex space-x-2 mt-2">
+                        {certCategories.map((category) => (
+                          <Button
+                            key={category}
+                            variant={certFilter === category ? "default" : "outline"}
+                            onClick={() => setCertFilter(category)}
+                            size="sm"
+                          >
+                            {category}
+                          </Button>
                         ))}
-                    </div>
-                  </CardContent>
-                  {activeFilter === 'All' && <CardFooter>
-                    <Button onClick={() => viewMoreHandler("products")} variant="outline" className="w-full">
-                      View More Products <ChevronRight className="ml-2 h-4 w-4" />
-                    </Button>
-                  </CardFooter>}
-                </Card>
-              )}
+                      </div>
+                    </CardHeader>
+                    <CardContent>
+                      <ul className="space-y-2">
+                        {certifications
+                          .filter(cert => certFilter === 'All' || cert.type === certFilter)
+                          .map((cert) => (
+                            <li key={cert.name} className="flex items-start">
+                              {/* Consistent Checkmark Size */}
+                              <Check size={16} className="mt-2 mr-2 text-green-500 dark:text-green-400 flex-shrink-0" />
+                              <span>
+                                {cert.name}
+                                <span className="wrap text-gray-500 dark:text-gray-400">
+                                  {certFilter === 'All' && <Badge variant={"secondary"} className='ml-2 rounded-md'>{cert.type}</Badge>}
+                                  <Badge variant={"outline"} className='rounded-md ml-2'>{cert.organization}</Badge>
+                                  {/* ({cert.type})</span> - <span className="text-gray-500 dark:text-gray-400">{cert.organization} */}
 
-              {(activeFilter === 'All' || activeFilter === 'certificats') && (
-                <Card>
-                  <CardHeader>
-                    <CardTitle>Certifications & Courses</CardTitle>
-                    <div className="flex space-x-2 mt-2">
-                      {certCategories.map((category) => (
-                        <Button
-                          key={category}
-                          variant={certFilter === category ? "default" : "outline"}
-                          onClick={() => setCertFilter(category)}
-                          size="sm"
-                        >
-                          {category}
-                        </Button>
-                      ))}
-                    </div>
-                  </CardHeader>
-                  <CardContent>
-                    <ul className="space-y-2">
-                      {certifications
-                        .filter(cert => certFilter === 'All' || cert.type === certFilter)
-                        .map((cert) => (
-                          <li key={cert.name} className="flex items-start">
-                            {/* Consistent Checkmark Size */}
-                            <Check size={16} className="mt-2 mr-2 text-green-500 dark:text-green-400 flex-shrink-0" />
-                            <span>
-                              {cert.name}
-                              <span className="wrap text-gray-500 dark:text-gray-400">
-                                {certFilter === 'All' && <Badge variant={"secondary"} className='ml-2 rounded-md'>{cert.type}</Badge>}
-                                <Badge variant={"outline"} className='rounded-md ml-2'>{cert.organization}</Badge>
-                                {/* ({cert.type})</span> - <span className="text-gray-500 dark:text-gray-400">{cert.organization} */}
-
+                                </span>
                               </span>
-                            </span>
-                          </li>
-                        ))}
-                    </ul>
-                  </CardContent>
-                </Card>
-              )}
+                            </li>
+                          ))}
+                      </ul>
+                    </CardContent>
+                  </Card>
+                )}
 
-              {(activeFilter === 'All' || activeFilter === 'skills') && (
-                <Card>
-                  <CardHeader>
-                    <CardTitle>Skills</CardTitle>
-                    <div className="flex space-x-2 mt-2">
-                      {skillCategories.map((category) => (
-                        <Button
-                          key={category}
-                          variant={skillFilter === category ? "default" : "outline"}
-                          onClick={() => setSkillFilter(category)}
-                          size="sm"
-                        >
-                          {category}
-                        </Button>
-                      ))}
-                    </div>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="grid grid-cols-2 gap-4">
-                      {skills
-                        .filter(skill => skillFilter === 'All' || skill.type === skillFilter)
-                        .map((skill) => (
-                          <div key={skill.name} className="mb-4">
-                            <div className="flex justify-between mb-1">
-                              <span className="text-base font-medium text-gray-700 dark:text-gray-200">{skill.name}</span>
-                              {/* <span className="text-sm font-medium text-gray-500 dark:text-gray-400">{skill.level}%</span> */}
+                {(activeFilter === 'All' || activeFilter === 'skills') && (
+                  <Card>
+                    <CardHeader>
+                      <CardTitle>Skills</CardTitle>
+                      <div className="flex space-x-2 mt-2">
+                        {skillCategories.map((category) => (
+                          <Button
+                            key={category}
+                            variant={skillFilter === category ? "default" : "outline"}
+                            onClick={() => setSkillFilter(category)}
+                            size="sm"
+                          >
+                            {category}
+                          </Button>
+                        ))}
+                      </div>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="grid grid-cols-2 gap-4">
+                        {skills
+                          .filter(skill => skillFilter === 'All' || skill.type === skillFilter)
+                          .map((skill) => (
+                            <div key={skill.name} className="mb-4">
+                              <div className="flex justify-between mb-1">
+                                <span className="text-base font-medium text-gray-700 dark:text-gray-200">{skill.name}</span>
+                                {/* <span className="text-sm font-medium text-gray-500 dark:text-gray-400">{skill.level}%</span> */}
+                              </div>
+                              <Progress value={skill.level} className="w-full h-2 rounded-md" />
                             </div>
-                            <Progress value={skill.level} className="w-full h-2 rounded-md" />
-                          </div>
-                        ))}
-                    </div>
-                  </CardContent>
-                </Card>
-              )}
-            </div>
+                          ))}
+                      </div>
+                    </CardContent>
+                  </Card>
+                )}
+              </div>
 
-            {/* Right Side */}
-            <div className="space-y-6">
-              {/* <Card>
+              {/* Right Side */}
+              <div className="space-y-6">
+
+                {/* <Card>
                 <CardHeader>
                   <CardTitle>About Me</CardTitle>
                 </CardHeader>
@@ -722,20 +779,20 @@ export default function LandingPage() {
                 </CardContent>
               </Card> */}
 
-              <Card>
-                <CardHeader>
-                  <CardTitle>Tools & Technologies</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="flex flex-wrap gap-2">
-                    {tools.map((tool) => (
-                      <Badge key={tool} variant="secondary" className="rounded-md">{tool}</Badge>
-                    ))}
-                  </div>
-                </CardContent>
-              </Card>
+                <Card>
+                  <CardHeader>
+                    <CardTitle>Tools & Technologies</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="flex flex-wrap gap-2">
+                      {tools.map((tool) => (
+                        <Badge key={tool} variant="secondary" className="rounded-md">{tool}</Badge>
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
 
-              {/* <Card>
+                {/* <Card>
                 <CardHeader>
                   <CardTitle>Certifications</CardTitle>
                 </CardHeader>
@@ -755,72 +812,80 @@ export default function LandingPage() {
 
 
 
-              <Card>
-                <CardHeader>
-                  <CardTitle>Awards</CardTitle>
-                  <div className="flex space-x-2 mt-2">
-                    {awardCategories.map((category) => (
-                      <Button
-                        key={category}
-                        variant={awardFilter === category ? "default" : "outline"}
-                        onClick={() => setAwardFilter(category)}
-                        size="sm"
-                      >
-                        {category}
-                      </Button>
-                    ))}
-                  </div>
-                </CardHeader>
-                <CardContent>
-                  <div className="relative border-l border-gray-200 dark:border-gray-700 ml-3">
-                    {/* <ul className="space-y-2 grid "> */}
-                    {awards
-                      .filter(award => awardFilter === 'All' || award.type === awardFilter)
-                      .map((award, index) => (
-                        <div key={index} className="mb-10 ml-6">
-                          <span className="absolute flex items-center p-1 justify-center w-6 h-6 rounded-full -left-3 ring-2 ring-red-400 bg-red-200">
-                            <AwardIcon />
-                          </span>
-                          <h3 className="flex items-center mb-1 text-lg font-semibold text-gray-900 dark:text-white">
-                            {award.name}
-                          </h3>
-                          <div>
-                            {/* <Badge className="rounded-md" variant={"outline"}>{award.period}</Badge> */}
-                            {/* <span>{award.period}</span> */}
-                          </div>
-                          <time className="block mb-2 text-sm font-normal leading-none text-gray-400 dark:text-gray-500">{award.period}</time>
-                          {awardFilter === 'All' && (
-                            <Badge className="px-2 mr-2 rounded-md" variant={award.type === "National" ? "secondary" : "default"}>
-                              {award.type}
-                            </Badge>
-                          )}
-                          {index === 0 && awardFilter === 'All' && <Badge variant={"default"} className="px-2 rounded-md">Latest</Badge>}
-                        </div>
-                        // <li key={award.name} className="flex items-start">
-                        //   <svg className="mt-2 w-4 h-4 mr-2 text-yellow-500 dark:text-yellow-400" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
-                        //     <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371.26.951.95l-3.293 1.07a1 1 0 000 1.902l3.293 1.07c.41.138.55.57.5.951h-3.462a1 1 0 00-.951.95l-1.07 3.292c-.299.921-.901.921-1.199 0l-1.07-3.292a1 1 0 00-.951-.69h-3.462c-.969 0-1.371-.26-.951-.95l3.293-1.07a1 1 0 000-1.902l-3.293-1.07c-.41-.138-.55-.57-.5-.951h3.462a1 1 0 00.951-.95l1.07-3.292c.299-.921.901-.921 1.199 0z" />
-                        //   </svg>
-                        //   <span>{award.name}
-                        //     {awardFilter === 'All' && <Badge className="ml-1 px-2 rounded-md" variant={award.type === "National" ? "secondary" : "default"} >
-                        //       {award.type}
-                        //     </Badge>}
-                        //   </span>
-                        // </li>
+                <Card>
+                  <CardHeader>
+                    <CardTitle>Awards</CardTitle>
+                    <div className="flex space-x-2 mt-2">
+                      {awardCategories.map((category) => (
+                        <Button
+                          key={category}
+                          variant={awardFilter === category ? "default" : "outline"}
+                          onClick={() => setAwardFilter(category)}
+                          size="sm"
+                        >
+                          {category}
+                        </Button>
                       ))}
-                    {/* </ul> */}
-                  </div>
-                </CardContent>
-              </Card>
+                    </div>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="relative border-l border-gray-200 dark:border-gray-700 ml-3">
+                      {/* <ul className="space-y-2 grid "> */}
+                      {awards
+                        .filter(award => awardFilter === 'All' || award.type === awardFilter)
+                        .map((award, index) => (
+                          <div key={index} className="mb-10 ml-6">
+                            <span className="absolute flex items-center p-1 justify-center w-6 h-6 rounded-full -left-3 ring-2 ring-red-400 bg-red-200">
+                              <AwardIcon />
+                            </span>
+                            <h3 className="flex items-center mb-1 text-lg font-semibold text-gray-900 dark:text-white">
+                              {award.name}
+                            </h3>
+                            <div>
+                              {/* <Badge className="rounded-md" variant={"outline"}>{award.period}</Badge> */}
+                              {/* <span>{award.period}</span> */}
+                            </div>
+                            <time className="block mb-2 text-sm font-normal leading-none text-gray-400 dark:text-gray-500">{award.period}</time>
+                            {awardFilter === 'All' && (
+                              <Badge className="px-2 mr-2 rounded-md" variant={award.type === "National" ? "secondary" : "default"}>
+                                {award.type}
+                              </Badge>
+                            )}
+                            {index === 0 && awardFilter === 'All' && <Badge variant={"default"} className="px-2 rounded-md">Latest</Badge>}
+                          </div>
+                          // <li key={award.name} className="flex items-start">
+                          //   <svg className="mt-2 w-4 h-4 mr-2 text-yellow-500 dark:text-yellow-400" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                          //     <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371.26.951.95l-3.293 1.07a1 1 0 000 1.902l3.293 1.07c.41.138.55.57.5.951h-3.462a1 1 0 00-.951.95l-1.07 3.292c-.299.921-.901.921-1.199 0l-1.07-3.292a1 1 0 00-.951-.69h-3.462c-.969 0-1.371-.26-.951-.95l3.293-1.07a1 1 0 000-1.902l-3.293-1.07c-.41-.138-.55-.57-.5-.951h3.462a1 1 0 00.951-.95l1.07-3.292c.299-.921.901-.921 1.199 0z" />
+                          //   </svg>
+                          //   <span>{award.name}
+                          //     {awardFilter === 'All' && <Badge className="ml-1 px-2 rounded-md" variant={award.type === "National" ? "secondary" : "default"} >
+                          //       {award.type}
+                          //     </Badge>}
+                          //   </span>
+                          // </li>
+                        ))}
+                      {/* </ul> */}
+                    </div>
+                  </CardContent>
+                </Card>
 
-
-              <Button className="w-full">
-                <Calendar className="mr-2 h-4 w-4" /> Book a Consultation
-              </Button>
+                <Card id='book_meeting' style={{ overflow: "hidden" }}>
+                  {/* <CardHeader>
+                    <CardTitle>Book a meeting</CardTitle>
+                  </CardHeader> */}
+                  {/* <CardContent> */}
+                  <CalendlyEmbedCard />
+                  {/* </CardContent> */}
+                </Card>
+                {/* <Button className="w-full">
+                  <Calendar className="mr-2 h-4 w-4" /> Book a Consultation
+                </Button> */}
+              </div>
             </div>
-          </div>
-          <ScrollToTopButton />
-        </main>
+            <ScrollToTopButton />
+          </main>
+        </div>
       </div>
-    </div>
+    </TooltipProvider>
   )
 }
