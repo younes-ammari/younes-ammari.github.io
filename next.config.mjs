@@ -1,6 +1,6 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  basePath: "/portfolio-vercel",
+  basePath: "/portfolio",
   reactStrictMode: true,
   images: {
     unoptimized: true, // Disable image optimization
