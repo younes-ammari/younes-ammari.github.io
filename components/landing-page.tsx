@@ -6,6 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardFooter } from "@/componen
 import { Badge } from "@/components/ui/badge"
 import Image from 'next/image'
 import { Moon, Sun, Mail, Github, Linkedin, Calendar, ChevronRight, Eye, Code } from 'lucide-react'
+import { Progress } from './ui/progress'
 
 const workExperience = [
   {
@@ -213,6 +214,7 @@ export default function LandingPage() {
     { id: 'blog', label: 'Blog' },
     { id: 'products', label: 'Products' },
     { id: 'certificats', label: 'Certificats' },
+    { id: 'skills', label: 'Skills' },
   ]
 
   const projectCategories = ['all', 'Mobile', 'Web', 'Desktop', 'UI/UX']
@@ -297,7 +299,10 @@ export default function LandingPage() {
                           </span>
                           <h3 className="flex items-center mb-1 text-lg font-semibold text-gray-900 dark:text-white">
                             {job.title} at {job.company}
-                            {index === 0 && <span className="bg-blue-100 text-blue-800 text-sm font-medium mr-2 px-2.5 py-0.5 rounded dark:bg-blue-900 dark:text-blue-300 ml-3">Latest</span>}
+                            {index === 0 && 
+                            <Badge className="ml-2 rounded-md">Latest</Badge>
+                            // <span className="bg-blue-100 text-blue-800 text-sm font-medium mr-2 px-2.5 py-0.5 rounded dark:bg-blue-900 dark:text-blue-300 ml-3">Latest</span>
+                            }
                           </h3>
                           <time className="block mb-2 text-sm font-normal leading-none text-gray-400 dark:text-gray-500">{job.period}</time>
                           <p className="mb-4 text-base font-normal text-gray-500 dark:text-gray-400">{job.description}</p>
@@ -451,7 +456,7 @@ export default function LandingPage() {
                   </CardFooter>
                 </Card>
               )}
-              
+
               {(activeFilter === 'all' || activeFilter === 'certificats') && (
                 <Card>
                   <CardHeader>
@@ -485,6 +490,52 @@ export default function LandingPage() {
                   </CardContent>
                 </Card>
               )}
+
+              {(activeFilter === 'all' || activeFilter === 'skills') && (
+                <Card>
+                  <CardHeader>
+                    <CardTitle>Skills</CardTitle>
+                    <div className="flex space-x-2 mt-2">
+                      {skillCategories.map((category) => (
+                        <Button
+                          key={category}
+                          variant={skillFilter === category ? "default" : "outline"}
+                          onClick={() => setSkillFilter(category)}
+                          size="sm"
+                        >
+                          {category}
+                        </Button>
+                      ))}
+                    </div>
+                  </CardHeader>
+                  <CardContent>
+                    {/* <div className="grid grid-cols-2 gap-4">
+                      {skills.map((skill) => (
+                        <div key={skill.name} className="mb-4">
+                          <div className="flex justify-between mb-1">
+                            <span className="text-base font-medium text-gray-700 dark:text-gray-200">{skill.name}</span>
+                            <span className="text-sm font-medium text-gray-500 dark:text-gray-400">{skill.level}%</span>
+                          </div>
+                          <Progress value={skill.level} className="w-full h-2.5 rounded-full" />
+                        </div>
+                      ))}
+                    </div> */}
+                    <div className="grid grid-cols-2 gap-4">
+                      {skills
+                        .filter(skill => skillFilter === 'all' || skill.type === skillFilter)
+                        .map((skill) => (
+                          <div key={skill.name} className="mb-4">
+                            <div className="flex justify-between mb-1">
+                              <span className="text-base font-medium text-gray-700 dark:text-gray-200">{skill.name}</span>
+                              <span className="text-sm font-medium text-gray-500 dark:text-gray-400">{skill.level}%</span>
+                            </div>
+                            <Progress value={skill.level} className="w-full h-2.5 rounded-full" />
+                          </div>
+                        ))}
+                    </div>
+                  </CardContent>
+                </Card>
+              )}
             </div>
 
             <div className="space-y-8">
@@ -501,34 +552,12 @@ export default function LandingPage() {
 
               <Card>
                 <CardHeader>
-                  <CardTitle>Skills</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  {skills.map((skill) => (
-                    <div key={skill.name} className="mb-4">
-                      <div className="flex justify-between mb-1">
-                        <span className="text-base font-medium text-gray-700 dark:text-gray-200">{skill.name}</span>
-                        <span className="text-sm font-medium text-gray-500 dark:text-gray-400">{skill.level}%</span>
-                      </div>
-                      <div className="w-full bg-gray-200 rounded-full h-2.5 dark:bg-gray-700">
-                        <div
-                          className="bg-blue-600 h-2.5 rounded-full dark:bg-blue-500"
-                          style={{ width: `${skill.level}%` }}
-                        ></div>
-                      </div>
-                    </div>
-                  ))}
-                </CardContent>
-              </Card>
-
-              <Card>
-                <CardHeader>
                   <CardTitle>Tools & Technologies</CardTitle>
                 </CardHeader>
                 <CardContent>
                   <div className="flex flex-wrap gap-2">
                     {tools.map((tool) => (
-                      <Badge key={tool} variant="secondary">{tool}</Badge>
+                      <Badge key={tool} variant="secondary" className="rounded-md">{tool}</Badge>
                     ))}
                   </div>
                 </CardContent>
