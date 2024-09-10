@@ -5,144 +5,212 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import Image from 'next/image'
-import { Moon, Sun, Mail, Github, Linkedin, Calendar, ChevronRight, Eye, Code, PhoneCall, Check, AwardIcon } from 'lucide-react'
+import { Moon, Sun, Mail, Github, Linkedin, Calendar, ChevronRight, Eye, Code, PhoneCall, Check, AwardIcon, GraduationCap } from 'lucide-react'
 import { Progress } from './ui/progress'
+
+
+const placeholderImage = "https://i.sstatic.net/y9DpT.jpg"
+
+const educations = [
+  {
+    id: 1,
+    title: "Medical Doctor (MD), General Medicine",
+    institution: "Faculty of Medicine - University of Ferhat Abbas Setif 1",
+    period: "Sep 2017 - Aug 2024",
+    description: "Completed the Doctor of Medicine program with a focus on general medicine. Gained comprehensive knowledge and practical experience in diagnosing and treating a wide range of medical conditions."
+  },
+]
 
 const workExperience = [
   {
     id: 1,
-    title: "Full Stack Developer",
-    company: "HealthTech Solutions",
-    period: "2022 - Present",
-    description: "Developed and maintained various healthcare applications, integrating AI and machine learning models for improved patient care and diagnosis."
-  },
-  {
-    id: 2,
     title: "Medical Intern",
-    company: "City General Hospital",
-    period: "2021 - 2022",
-    description: "Rotated through various departments, gaining hands-on experience in patient care, diagnosis, and treatment planning."
-  },
-  {
-    id: 3,
-    title: "Research Assistant",
-    company: "University Medical Center",
-    period: "2020 - 2021",
-    description: "Assisted in medical research projects, focusing on the application of AI in early disease detection and prevention."
-  },
-]
-
-const projects = [
-  {
-    id: 1,
-    title: "AI-Powered Diagnosis Assistant",
-    description: "An AI tool to assist doctors in diagnosing complex cases.",
-    image: "https://i.sstatic.net/y9DpT.jpg",
-    category: "Web",
-    sourceCode: "https://github.com/example/ai-diagnosis",
+    company: "Setif — Saadna Abdenour University Hospital Center",
+    period: "Aug 2023 - Jul 2024",
+    description: "Gain experience across various medical specialties. Apply medical knowledge and skills in diverse clinical settings, contributing to patient care and treatment.",
   },
   {
     id: 2,
-    title: "Patient Management System",
-    description: "A comprehensive system for managing patient records and appointments.",
-    image: "https://i.sstatic.net/y9DpT.jpg",
-    category: "Desktop",
-    sourceCode: "https://github.com/example/patient-management",
+    title: "Full Stack Web Developer",
+    company: "Jeddah (KSA) — Hajj & Umrah Challenge",
+    period: "Dec 2022 - Feb 2023",
+    description: "Designed, architected and wrote the front-end of our Mataa platform using ReactJS. Created the whole server side (Backend) of it using FastAPI, and MongoDB as a database provider.",
   },
   {
     id: 3,
-    title: "Medical Research Database",
-    description: "A centralized database for medical research papers and findings.",
-    image: "https://i.sstatic.net/y9DpT.jpg",
-    category: "Web",
+    title: "Full Stack Web Developer",
+    company: "Online — Generative AI Hackathon - Lablabai",
+    period: "Dec 2022 - Jan 2023",
+    description: "In an international hackathon, developed a virtual AI patient for medical training. Led the team, focusing on UI/UX design and coding with ReactJS.",
   },
   {
     id: 4,
-    title: "HealthTrack Mobile App",
-    description: "A mobile app for patients to track their health metrics and medication.",
-    image: "https://i.sstatic.net/y9DpT.jpg",
+    title: "Full Stack Developer, Finalist Competitor",
+    company: "Online — Artificial Intelligence Hackathon - lablab MENA",
+    period: "Jul 2022 - Jul 2023",
+    description: "Developed VAIP - 'Virtual AI Patient' using generative AI. Simulated realistic patient interactions for medical training.",
+  }
+];
+
+const projects = [
+  {
+    title: "MedConsult - Mobile Application",
+    description: "A medical appointments app that automates scheduling and days between consultations.",
+    image: "https://play-lh.googleusercontent.com/U39997Q7CHX28QE9L-V0QCQZHrg5etx27Iy4k5BfgXFKfIi9OUUd2FoBvJoZQUjMVKQn=w240-h480-rw",
     category: "Mobile",
-    sourceCode: "https://github.com/example/health-track",
+    url: "https://play.google.com/store/apps/details?id=com.devyounes.medconsult&hl=en",
   },
   {
-    id: 5,
-    title: "Medical Dashboard UI",
-    description: "A modern and intuitive UI design for a medical dashboard.",
-    image: "https://i.sstatic.net/y9DpT.jpg",
-    category: "UI/UX",
+    title: "Skin Disease Detection Platform",
+    description: "An application that uses ML models to detect skin diseases from user-uploaded images.",
+    image: "https://github.com/younes-ammari/MedAI/raw/main/screenshot.png",
+    category: "Web",
+    url: "https://medai.onrender.com",
+    sourceCode: "https://github.com/younes-ammari/MedAI"
   },
-]
+  {
+    title: "VAIP: Virtual AI Patient",
+    description: "Uses ChatGPT LLM to simulate realistic patient interactions for training medical professionals and students.",
+    image: "https://vaip.onrender.com/static/img/screenshot.png",
+    category: "Web",
+    url: "https://vaip.onrender.com",
+  },
+  {
+    title: "Medical Calculations Repository",
+    description: "A comprehensive Python repository dedicated to medical calculations, including tools like GCS Score Calculator, Blood Pressure Calculator, and BMI Calculator.",
+    category: "Web",
+    url: "google.com",
+    sourceCode: "https://github.com/younes-ammari/medical-calculations"
+  },
+  {
+    title: "Generative AI App",
+    description: "React Native App that uses generative AI tools (Chat GPT, Image Generation ...etc)",
+    image: "/./assets/images/genai.jpg",
+    category: "Mobile",
+    sourceCode: "https://github.com/younes-ammari/Generative-AI-App"
+  },
+  {
+    title: "User Signature Collection System",
+    description: "A Python Flask app for collecting and managing user signatures. Users can easily submit their names and signatures via a web form.",
+    category: "Web",
+    sourceCode: "https://github.com/younes-ammari/signature-formular-flask"
+  },
+  {
+    title: "Multi Email Sender",
+    description: "MultiEmailSender is a program that allows user to send email to mult users with one click.",
+    image: "https://user-images.githubusercontent.com/72352932/111913548-f5cfbd00-8a6e-11eb-8c05-3740eb78b25c.png",
+    category: "Desktop",
+    sourceCode: "https://github.com/younes-ammari/MultiEmailSender"
+  },
+  {
+    title: "Whatsapp clone messages screen",
+    description: "Whatsapp clone messages screen using react native (with Expo Cli)",
+    image: "https://github.com/younes-ammari/whatsapp-clone-messages-screen/raw/main/preview/ios.png",
+    category: "Mobile",
+    sourceCode: "https://github.com/younes-ammari/whatsapp-clone-messages-screen"
+  },
+  {
+    title: "Engineer App",
+    description: "A React Native application (android and Ios) developed for a friend that needed it during his work as an engineer",
+    category: "Mobile",
+    sourceCode: "https://github.com/younes-ammari/whatsapp-clone-messages-screen"
+  },
+  {
+    title: "OperAIte: AI Medical Assistant",
+    description: "AI model using ChatGPT to assist in emergency rooms, enhancing decision-making and support for healthcare professionals.",
+    category: "Web",
+    sourceCode: "https://github.com/ShathaAlghamdi/operai"
+  },
+  {
+    title: "Coding for medicine",
+    description: "A series of educational exercises, applying programming to medicine.",
+    category: "Other",
+    sourceCode: "https://github.com/younes-ammari/CodingForMedicine-exercice"
+  },
+  {
+    title: "My Medical Wallet",
+    description: "Digital platform to consolidate medical records for cancer patients, developed during the Desert Impact Hackathon",
+    // image: "https://github.com/younes-ammari/whatsapp-clone-messages-screen/raw/main/preview/ios.png",
+    category: "Web",
+  },
+];
 
 const blogPosts = [
   {
     id: 1,
     title: "The Future of AI in Healthcare",
     description: "Exploring how AI is revolutionizing the healthcare industry.",
-    image: "https://i.sstatic.net/y9DpT.jpg",
+    image: placeholderImage,
+    url: "google.com",
   },
   {
     id: 2,
     title: "Balancing Medicine and Technology",
     description: "My journey as a doctor and developer, and how I combine both fields.",
-    image: "https://i.sstatic.net/y9DpT.jpg",
+    image: placeholderImage,
+    url: "google.com",
   },
   {
     id: 3,
     title: "Ethical Considerations in Medical AI",
     description: "Discussing the ethical implications of AI in medical diagnosis and treatment.",
-    image: "https://i.sstatic.net/y9DpT.jpg",
-  },
-]
+    image: placeholderImage,
+    url: "google.com",
+  }
+];
 
 const products = [
   {
     id: 1,
     title: "MedAI Diagnostic Tool",
     description: "An AI-powered diagnostic tool for medical professionals.",
-    image: "https://i.sstatic.net/y9DpT.jpg",
+    image: placeholderImage,
     category: "Web",
+    url: "google.com",
   },
   {
     id: 2,
     title: "HealthTrack Wearable",
     description: "A wearable device for continuous health monitoring.",
-    image: "https://i.sstatic.net/y9DpT.jpg",
+    image: placeholderImage,
     category: "Apps",
+    url: "google.com",
   },
   {
     id: 3,
     title: "DocConnect Platform",
     description: "A telemedicine platform connecting doctors and patients.",
-    image: "https://i.sstatic.net/y9DpT.jpg",
+    image: placeholderImage,
     category: "Web",
+    url: "google.com",
   },
   {
     id: 4,
     title: "MedOffice Suite",
     description: "A comprehensive desktop application for medical office management.",
-    image: "https://i.sstatic.net/y9DpT.jpg",
+    image: placeholderImage,
     category: "Desktop",
-  },
-]
-
-const skills = [
-  { name: "Python", level: 90, type: "Technical" },
-  { name: "React", level: 85, type: "Technical" },
-  { name: "Node.js", level: 80, type: "Technical" },
-  { name: "Machine Learning", level: 75, type: "Technical" },
-  { name: "UI/UX Design", level: 70, type: "Technical" },
-  { name: "Communication", level: 90, type: "Soft" },
-  { name: "Problem-solving", level: 85, type: "Soft" },
-  { name: "Leadership", level: 80, type: "Soft" },
-  { name: "Teamwork", level: 75, type: "Soft" },
-  { name: "Flexibility", level: 70, type: "Soft" },
-  { name: "Clinical Assessment", level: 90, type: "Clinical" },
-  { name: "Patient Care", level: 85, type: "Clinical" },
-  { name: "Medical Procedures", level: 80, type: "Clinical" },
-  { name: "Interpersonal Skills", level: 75, type: "Clinical" },
+    url: "google.com",
+  }
 ];
 
-const tools = ["VS Code", "PyCharm", "Git", "Docker", "Figma", "TensorFlow", "PyTorch"]
+
+const skills = [
+  { name: "Clinical Assessment", level: 90, type: "Clinical" },
+  { name: "Patient Care", level: 85, type: "Clinical" },
+  { name: "Medical Procedures", level: 83, type: "Clinical" },
+  { name: "Interpersonal Skills", level: 75, type: "Clinical" },
+  { name: "Python", level: 95, type: "Technical" },
+  { name: "React", level: 89, type: "Technical" },
+  { name: "Node.js", level: 80, type: "Technical" },
+  { name: "Machine Learning", level: 65, type: "Technical" },
+  { name: "UI/UX Design", level: 70, type: "Technical" },
+  { name: "Communication", level: 92, type: "Soft" },
+  { name: "Problem-solving", level: 94, type: "Soft" },
+  { name: "Leadership", level: 82, type: "Soft" },
+  { name: "Teamwork", level: 91, type: "Soft" },
+  { name: "Flexibility", level: 77, type: "Soft" },
+];
 
 const certifications = [
   { name: "Full Stack Web Development", organization: "Udacity", type: "Technical" },
@@ -173,6 +241,30 @@ const awards = [
   { id: 6, name: "2nd place at Startup Weekend Sidi Bel-Abbes Competition", type: "National", period: "2019" },
 ];
 
+const tools = [
+  "VS Code",
+  "PyCharm",
+  "Git",
+  "Docker",
+  "Figma",
+  "TensorFlow",
+  "PyTorch",
+  "Next.js",
+  "Electron",
+  "React Native",
+  "Tamagui",
+  "shadcn",
+];
+
+const profileImage = "/./assets/images/profile-image.jpg";
+
+
+// Utility functions to get unique categories
+const getUniqueCategories = (data: any, key: string) => {
+  const categories = data.map(item => item[key]);
+  return ['All', ...new Set(categories)];
+};
+
 
 export default function LandingPage() {
   const [darkMode, setDarkMode] = useState(false)
@@ -193,19 +285,20 @@ export default function LandingPage() {
 
   const filterButtons = [
     { id: 'All', label: 'All' },
-    { id: 'projects', label: 'Projects' },
     { id: 'experience', label: 'Experience' },
-    { id: 'blog', label: 'Blog' },
+    { id: 'projects', label: 'Projects' },
     { id: 'products', label: 'Products' },
+    { id: 'blog', label: 'Blog' },
     { id: 'certificats', label: 'Certificats' },
     { id: 'skills', label: 'Skills' },
   ]
 
-  const projectCategories = ['All', 'Mobile', 'Web', 'Desktop', 'UI/UX']
-  const productCategories = ['All', 'Apps', 'Web', 'Desktop']
-  const skillCategories = ['All', 'Clinical', 'Technical', 'Soft'];
-  const certCategories = ['All', 'Clinical', 'Technical', 'Other'];
-  const awardCategories = ['All', 'International', 'National'];
+  // Dynamic categories
+  const projectCategories = getUniqueCategories(projects, 'category');
+  const productCategories = getUniqueCategories(products, 'category');
+  const skillCategories = getUniqueCategories(skills, 'type');
+  const certCategories = getUniqueCategories(certifications, 'type');
+  const awardCategories = getUniqueCategories(awards, 'type');
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' })
@@ -264,7 +357,7 @@ export default function LandingPage() {
             <div className="flex items-center justify-between mb-6">
               <div className="flex items-center">
                 <Image
-                  src="/./assets/images/profile-image.jpg"
+                  src={profileImage}
                   alt="Profile"
                   width={100}
                   height={100}
@@ -300,7 +393,7 @@ export default function LandingPage() {
               </div>
             </div>
             <div className="flex space-x-2 overflow-x-auto pb-2">
-              {filterButtons.map((button) => (
+              {filterButtons.map((button, index) => (
                 <Button
                   key={button.id}
                   variant={activeFilter === button.id ? "default" : "outline"}
@@ -320,16 +413,40 @@ export default function LandingPage() {
             <div className="md:col-span-2 space-y-6">
               {
                 activeFilter === 'All' &&
-                <Card>
-                  <CardHeader>
-                    <CardTitle>About Me</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-gray-600 dark:text-gray-300">
-                      As a medical doctor with a passion for technology, I bridge the gap between healthcare and software development. My unique background allows me to create innovative solutions that address real-world medical challenges, improving patient care and streamlining healthcare processes.
-                    </p>
-                  </CardContent>
-                </Card>
+                <>
+                  <Card>
+                    <CardHeader>
+                      <CardTitle>About Me</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      <p className="text-gray-600 dark:text-gray-300">
+                        As a medical doctor with a passion for technology, I bridge the gap between healthcare and software development. My unique background allows me to create innovative solutions that address real-world medical challenges, improving patient care and streamlining healthcare processes.
+                      </p>
+                    </CardContent>
+                  </Card>
+
+                  <Card>
+                    <CardHeader>
+                      <CardTitle>Education</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="relative border-l border-gray-200 dark:border-gray-700 ml-3">
+                        {educations.map((education, index) => (
+                          <div key={index} className="mb-10 ml-6">
+                            <span className="p-1 absolute flex items-center justify-center w-6 h-6 bg-blue-100 rounded-full -left-3 ring-2 ring-white dark:ring-gray-900 dark:bg-blue-900">
+                              <GraduationCap />
+                            </span>
+                            <h3 className="flex items-center mb-1 text-lg font-semibold text-gray-900 dark:text-white">
+                              {education.title} at {education.institution}
+                            </h3>
+                            <time className="block mb-2 text-sm font-normal leading-none text-gray-400 dark:text-gray-500">{education.period}</time>
+                            <p className="mb-4 text-base font-normal text-gray-500 dark:text-gray-400">{education.description}</p>
+                          </div>
+                        ))}
+                      </div>
+                    </CardContent>
+                  </Card>
+                </>
               }
               {(activeFilter === 'All' || activeFilter === 'experience') && (
                 <Card>
@@ -340,7 +457,7 @@ export default function LandingPage() {
                     <div className="relative border-l border-gray-200 dark:border-gray-700 ml-3">
                       {workExperience.map((job, index) => (
                         <div key={job.id} className="mb-10 ml-6">
-                          <span className="absolute flex items-center justify-center w-6 h-6 bg-blue-100 rounded-full -left-3 ring-4 ring-white dark:ring-gray-900 dark:bg-blue-900">
+                          <span className="absolute flex items-center justify-center w-6 h-6 bg-blue-100 rounded-full -left-3 ring-2 ring-white dark:ring-gray-900 dark:bg-blue-900">
                             <svg aria-hidden="true" className="w-3 h-3 text-blue-800 dark:text-blue-300" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
                               <path fillRule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clipRule="evenodd"></path>
                             </svg>
@@ -381,30 +498,34 @@ export default function LandingPage() {
                     <div className="grid gap-4">
                       {projects
                         .filter(project => projectFilter === 'All' || project.category === projectFilter)
-                        .slice(0, 3)
-                        .map((project) => (
-                          <Card key={project.id}>
+                        .slice(0, activeFilter === 'All' ? 3 : undefined)
+                        .map((project, index) => (
+                          <Card key={index}>
                             <CardContent className="p-4">
                               <div className="flex items-center space-x-4">
-                                <div className="h-40 relative w-48"> {/* Adjust height to 96 as an example */}
-                                  <Image
-                                    src={project.image}
-                                    alt={project.title}
-                                    layout="fill"
-                                    objectFit="cover"
-                                    className="rounded-lg"
-                                  />
-                                </div>
+                                {project.image && (
+                                  <div className="h-40 relative w-48"> {/* Adjust height to 96 as an example */}
+                                    <Image
+                                      src={project.image}
+                                      alt={project.title}
+                                      layout="fill"
+                                      objectFit="cover"
+                                      className="rounded-lg"
+                                    />
+                                  </div>
+                                )}
 
                                 <div className="flex-1">
                                   <h3 className="text-xl font-semibold mb-2">{project.title}</h3>
                                   <p className="text-gray-600 dark:text-gray-300 mb-2">{project.description}</p>
                                   <div className="flex items-center space-x-2">
-                                    <Button size="sm">
-                                      <Eye className="mr-2 h-4 w-4" /> View
-                                    </Button>
+                                    {project.url && (
+                                      <Button size="sm" onClick={() => window.open(project.url, '_blank')} >
+                                        <Eye className="mr-2 h-4 w-4" /> View
+                                      </Button>
+                                    )}
                                     {project.sourceCode && (
-                                      <Button size="sm" variant="outline">
+                                      <Button size="sm" variant="outline" onClick={() => window.open(project.sourceCode, '_blank')} >
                                         <Code className="mr-2 h-4 w-4" /> Source
                                       </Button>
                                     )}
@@ -431,23 +552,25 @@ export default function LandingPage() {
                   </CardHeader>
                   <CardContent>
                     <div className="grid gap-4">
-                      {blogPosts.map((post) => (
-                        <Card key={post.id}>
-                          {post.image && (
-                            <Image
-                              src={post.image}
-                              alt={post.title}
-                              width={400}
-                              height={200}
-                              className="w-full h-48 object-cover"
-                            />
-                          )}
-                          <CardContent className="p-4">
-                            <h3 className="text-xl font-semibold mb-2">{post.title}</h3>
-                            <p className="text-gray-600 dark:text-gray-300">{post.description}</p>
-                          </CardContent>
-                        </Card>
-                      ))}
+                      {blogPosts
+                        .slice(0, activeFilter === 'All' ? 3 : undefined)
+                        .map((post, index) => (
+                          <Card key={index} style={{ cursor: 'pointer' }}>
+                            {post.image && (
+                              <Image
+                                src={post.image}
+                                alt={post.title}
+                                width={400}
+                                height={200}
+                                className="w-full h-48 object-cover"
+                              />
+                            )}
+                            <CardContent onClick={() => window.open(post.url, '_blank')} className="p-4">
+                              <h3 className="text-xl font-semibold mb-2">{post.title}</h3>
+                              <p className="text-gray-600 dark:text-gray-300">{post.description}</p>
+                            </CardContent>
+                          </Card>
+                        ))}
                     </div>
                   </CardContent>
                   {activeFilter === 'All' && <CardFooter>
@@ -479,8 +602,9 @@ export default function LandingPage() {
                     <div className="grid gap-4">
                       {products
                         .filter(product => productFilter === 'All' || product.category === productFilter)
-                        .map((product) => (
-                          <Card key={product.id}>
+                        .slice(0, activeFilter === 'All' ? 3 : undefined)
+                        .map((product, index) => (
+                          <Card style={{ cursor: 'pointer' }} key={index} onClick={() => window.open(product.url, '_blank')}>
                             <CardContent className="p-4">
                               <div className="flex items-center space-x-4">
                                 <Image
@@ -536,8 +660,8 @@ export default function LandingPage() {
                             <span>
                               {cert.name}
                               <span className="wrap text-gray-500 dark:text-gray-400">
-                                <Badge variant={"secondary"} className='mx-2 rounded-md'>{cert.type}</Badge>
-                                <Badge variant={"outline"} className='rounded-md'>{cert.organization}</Badge>
+                                {certFilter === 'All' && <Badge variant={"secondary"} className='ml-2 rounded-md'>{cert.type}</Badge>}
+                                <Badge variant={"outline"} className='rounded-md ml-2'>{cert.organization}</Badge>
                                 {/* ({cert.type})</span> - <span className="text-gray-500 dark:text-gray-400">{cert.organization} */}
 
                               </span>
@@ -567,17 +691,6 @@ export default function LandingPage() {
                     </div>
                   </CardHeader>
                   <CardContent>
-                    {/* <div className="grid grid-cols-2 gap-4">
-                      {skills.map((skill) => (
-                        <div key={skill.name} className="mb-4">
-                          <div className="flex justify-between mb-1">
-                            <span className="text-base font-medium text-gray-700 dark:text-gray-200">{skill.name}</span>
-                            <span className="text-sm font-medium text-gray-500 dark:text-gray-400">{skill.level}%</span>
-                          </div>
-                          <Progress value={skill.level} className="w-full h-2.5 rounded-full" />
-                        </div>
-                      ))}
-                    </div> */}
                     <div className="grid grid-cols-2 gap-4">
                       {skills
                         .filter(skill => skillFilter === 'All' || skill.type === skillFilter)
@@ -585,7 +698,7 @@ export default function LandingPage() {
                           <div key={skill.name} className="mb-4">
                             <div className="flex justify-between mb-1">
                               <span className="text-base font-medium text-gray-700 dark:text-gray-200">{skill.name}</span>
-                              <span className="text-sm font-medium text-gray-500 dark:text-gray-400">{skill.level}%</span>
+                              {/* <span className="text-sm font-medium text-gray-500 dark:text-gray-400">{skill.level}%</span> */}
                             </div>
                             <Progress value={skill.level} className="w-full h-2 rounded-md" />
                           </div>
@@ -664,8 +777,8 @@ export default function LandingPage() {
                     {awards
                       .filter(award => awardFilter === 'All' || award.type === awardFilter)
                       .map((award, index) => (
-                        <div key={award.id} className="mb-10 ml-6">
-                          <span className="absolute flex items-center p-1 justify-center w-6 h-6 rounded-full -left-3 ring-4 ring-red-400 bg-red-200">
+                        <div key={index} className="mb-10 ml-6">
+                          <span className="absolute flex items-center p-1 justify-center w-6 h-6 rounded-full -left-3 ring-2 ring-red-400 bg-red-200">
                             <AwardIcon />
                           </span>
                           <h3 className="flex items-center mb-1 text-lg font-semibold text-gray-900 dark:text-white">
@@ -681,7 +794,7 @@ export default function LandingPage() {
                               {award.type}
                             </Badge>
                           )}
-                          {index === 0 && <Badge variant={"default"} className="px-2 rounded-md">Latest</Badge>}
+                          {index === 0 && awardFilter === 'All' && <Badge variant={"default"} className="px-2 rounded-md">Latest</Badge>}
                         </div>
                         // <li key={award.name} className="flex items-start">
                         //   <svg className="mt-2 w-4 h-4 mr-2 text-yellow-500 dark:text-yellow-400" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
