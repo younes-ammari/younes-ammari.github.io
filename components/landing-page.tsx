@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
@@ -192,12 +192,12 @@ const awards = [
 
 export default function LandingPage() {
   const [darkMode, setDarkMode] = useState(false)
-  const [activeFilter, setActiveFilter] = useState('all')
-  const [projectFilter, setProjectFilter] = useState('all')
-  const [productFilter, setProductFilter] = useState('all')
-  const [skillFilter, setSkillFilter] = useState('all')
-  const [certFilter, setCertFilter] = useState('all')
-  const [awardFilter, setAwardFilter] = useState('all')
+  const [activeFilter, setActiveFilter] = useState('All')
+  const [projectFilter, setProjectFilter] = useState('All')
+  const [productFilter, setProductFilter] = useState('All')
+  const [skillFilter, setSkillFilter] = useState('All')
+  const [certFilter, setCertFilter] = useState('All')
+  const [awardFilter, setAwardFilter] = useState('All')
 
   useEffect(() => {
     if (darkMode) {
@@ -208,7 +208,7 @@ export default function LandingPage() {
   }, [darkMode])
 
   const filterButtons = [
-    { id: 'all', label: 'All' },
+    { id: 'All', label: 'All' },
     { id: 'projects', label: 'Projects' },
     { id: 'experience', label: 'Experience' },
     { id: 'blog', label: 'Blog' },
@@ -217,12 +217,19 @@ export default function LandingPage() {
     { id: 'skills', label: 'Skills' },
   ]
 
-  const projectCategories = ['all', 'Mobile', 'Web', 'Desktop', 'UI/UX']
-  const productCategories = ['all', 'Apps', 'Web', 'Desktop']
-  const skillCategories = ['all', 'Clinical', 'Technical', 'Soft'];
-  const certCategories = ['all', 'Clinical', 'Technical', 'Other'];
-  const awardCategories = ['all', 'International', 'National'];
+  const projectCategories = ['All', 'Mobile', 'Web', 'Desktop', 'UI/UX']
+  const productCategories = ['All', 'Apps', 'Web', 'Desktop']
+  const skillCategories = ['All', 'Clinical', 'Technical', 'Soft'];
+  const certCategories = ['All', 'Clinical', 'Technical', 'Other'];
+  const awardCategories = ['All', 'International', 'National'];
 
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+  const viewMoreHandler = (filter: string) => {
+    setActiveFilter(filter)
+    scrollToTop()
+  }
 
 
   return (
@@ -242,14 +249,14 @@ export default function LandingPage() {
             <div className="flex items-center justify-between mb-6">
               <div className="flex items-center">
                 <Image
-                  src="https://i.sstatic.net/y9DpT.jpg"
+                  src="/./assets/images/profile-image.jpg"
                   alt="Profile"
-                  width={80}
-                  height={80}
+                  width={100}
+                  height={100}
                   className="rounded-full mr-4"
                 />
                 <div>
-                  <h1 className="text-3xl font-bold">Dr. Developer</h1>
+                  <h1 className="text-3xl font-bold">Younes AMMARI</h1>
                   <p className="text-xl text-gray-600 dark:text-gray-300">Medical Doctor & Full Stack Developer</p>
                 </div>
               </div>
@@ -282,8 +289,9 @@ export default function LandingPage() {
 
         <main className="max-w-6xl mx-auto px-4 py-8">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {/* Left Side */}
             <div className="md:col-span-2 space-y-8">
-              {(activeFilter === 'all' || activeFilter === 'experience') && (
+              {(activeFilter === 'All' || activeFilter === 'experience') && (
                 <Card>
                   <CardHeader>
                     <CardTitle>Work Experience</CardTitle>
@@ -292,16 +300,16 @@ export default function LandingPage() {
                     <div className="relative border-l border-gray-200 dark:border-gray-700 ml-3">
                       {workExperience.map((job, index) => (
                         <div key={job.id} className="mb-10 ml-6">
-                          <span className="absolute flex items-center justify-center w-6 h-6 bg-blue-100 rounded-full -left-3 ring-8 ring-white dark:ring-gray-900 dark:bg-blue-900">
+                          <span className="absolute flex items-center justify-center w-6 h-6 bg-blue-100 rounded-full -left-3 ring-4 ring-white dark:ring-gray-900 dark:bg-blue-900">
                             <svg aria-hidden="true" className="w-3 h-3 text-blue-800 dark:text-blue-300" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
                               <path fillRule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clipRule="evenodd"></path>
                             </svg>
                           </span>
                           <h3 className="flex items-center mb-1 text-lg font-semibold text-gray-900 dark:text-white">
                             {job.title} at {job.company}
-                            {index === 0 && 
-                            <Badge className="ml-2 rounded-md">Latest</Badge>
-                            // <span className="bg-blue-100 text-blue-800 text-sm font-medium mr-2 px-2.5 py-0.5 rounded dark:bg-blue-900 dark:text-blue-300 ml-3">Latest</span>
+                            {index === 0 &&
+                              <Badge className="ml-2 rounded-md">Latest</Badge>
+                              // <span className="bg-blue-100 text-blue-800 text-sm font-medium mr-2 px-2.5 py-0.5 rounded dark:bg-blue-900 dark:text-blue-300 ml-3">Latest</span>
                             }
                           </h3>
                           <time className="block mb-2 text-sm font-normal leading-none text-gray-400 dark:text-gray-500">{job.period}</time>
@@ -313,7 +321,7 @@ export default function LandingPage() {
                 </Card>
               )}
 
-              {(activeFilter === 'all' || activeFilter === 'projects') && (
+              {(activeFilter === 'All' || activeFilter === 'projects') && (
                 <Card>
                   <CardHeader>
                     <CardTitle>Projects</CardTitle>
@@ -333,7 +341,8 @@ export default function LandingPage() {
                   <CardContent>
                     <div className="grid gap-4">
                       {projects
-                        .filter(project => projectFilter === 'all' || project.category === projectFilter)
+                        .filter(project => projectFilter === 'All' || project.category === projectFilter)
+                        .slice(0, 3)
                         .map((project) => (
                           <Card key={project.id}>
                             <CardContent className="p-4">
@@ -366,14 +375,14 @@ export default function LandingPage() {
                     </div>
                   </CardContent>
                   <CardFooter>
-                    <Button variant="outline" className="w-full">
+                    <Button onClick={() => viewMoreHandler("projects")} variant="outline" className="w-full">
                       View More Projects <ChevronRight className="ml-2 h-4 w-4" />
                     </Button>
                   </CardFooter>
                 </Card>
               )}
 
-              {(activeFilter === 'all' || activeFilter === 'blog') && (
+              {(activeFilter === 'All' || activeFilter === 'blog') && (
                 <Card>
                   <CardHeader>
                     <CardTitle>Blog Posts</CardTitle>
@@ -400,14 +409,14 @@ export default function LandingPage() {
                     </div>
                   </CardContent>
                   <CardFooter>
-                    <Button variant="outline" className="w-full">
+                    <Button onClick={() => viewMoreHandler("blog")} variant="outline" className="w-full">
                       View More Blog Posts <ChevronRight className="ml-2 h-4 w-4" />
                     </Button>
                   </CardFooter>
                 </Card>
               )}
 
-              {(activeFilter === 'all' || activeFilter === 'products') && (
+              {(activeFilter === 'All' || activeFilter === 'products') && (
                 <Card>
                   <CardHeader>
                     <CardTitle>Products</CardTitle>
@@ -427,7 +436,7 @@ export default function LandingPage() {
                   <CardContent>
                     <div className="grid gap-4">
                       {products
-                        .filter(product => productFilter === 'all' || product.category === productFilter)
+                        .filter(product => productFilter === 'All' || product.category === productFilter)
                         .map((product) => (
                           <Card key={product.id}>
                             <CardContent className="p-4">
@@ -450,14 +459,14 @@ export default function LandingPage() {
                     </div>
                   </CardContent>
                   <CardFooter>
-                    <Button variant="outline" className="w-full">
+                    <Button onClick={() => viewMoreHandler("products")} variant="outline" className="w-full">
                       View More Products <ChevronRight className="ml-2 h-4 w-4" />
                     </Button>
                   </CardFooter>
                 </Card>
               )}
 
-              {(activeFilter === 'all' || activeFilter === 'certificats') && (
+              {(activeFilter === 'All' || activeFilter === 'certificats') && (
                 <Card>
                   <CardHeader>
                     <CardTitle>Certifications & Courses</CardTitle>
@@ -477,7 +486,7 @@ export default function LandingPage() {
                   <CardContent>
                     <ul className="space-y-2">
                       {certifications
-                        .filter(cert => certFilter === 'all' || cert.type === certFilter)
+                        .filter(cert => certFilter === 'All' || cert.type === certFilter)
                         .map((cert) => (
                           <li key={cert.name} className="flex items-center">
                             <svg className="w-4 h-4 mr-2 text-green-500 dark:text-green-400" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
@@ -491,7 +500,7 @@ export default function LandingPage() {
                 </Card>
               )}
 
-              {(activeFilter === 'all' || activeFilter === 'skills') && (
+              {(activeFilter === 'All' || activeFilter === 'skills') && (
                 <Card>
                   <CardHeader>
                     <CardTitle>Skills</CardTitle>
@@ -522,7 +531,7 @@ export default function LandingPage() {
                     </div> */}
                     <div className="grid grid-cols-2 gap-4">
                       {skills
-                        .filter(skill => skillFilter === 'all' || skill.type === skillFilter)
+                        .filter(skill => skillFilter === 'All' || skill.type === skillFilter)
                         .map((skill) => (
                           <div key={skill.name} className="mb-4">
                             <div className="flex justify-between mb-1">
@@ -538,6 +547,7 @@ export default function LandingPage() {
               )}
             </div>
 
+            {/* Right Side */}
             <div className="space-y-8">
               <Card>
                 <CardHeader>
@@ -602,10 +612,10 @@ export default function LandingPage() {
                 <CardContent>
                   <ul className="space-y-2">
                     {awards
-                      .filter(award => awardFilter === 'all' || award.type === awardFilter)
+                      .filter(award => awardFilter === 'All' || award.type === awardFilter)
                       .map((award) => (
-                        <li key={award.name} className="flex items-center">
-                          <svg className="w-4 h-4 mr-2 text-yellow-500 dark:text-yellow-400" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                        <li key={award.name} className="flex items-start">
+                          <svg className="mt-2 w-4 h-4 mr-2 text-yellow-500 dark:text-yellow-400" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
                             <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371.26.951.95l-3.293 1.07a1 1 0 000 1.902l3.293 1.07c.41.138.55.57.5.951h-3.462a1 1 0 00-.951.95l-1.07 3.292c-.299.921-.901.921-1.199 0l-1.07-3.292a1 1 0 00-.951-.69h-3.462c-.969 0-1.371-.26-.951-.95l3.293-1.07a1 1 0 000-1.902l-3.293-1.07c-.41-.138-.55-.57-.5-.951h3.462a1 1 0 00.951-.95l1.07-3.292c.299-.921.901-.921 1.199 0z" />
                           </svg>
                           <span>{award.name} <span className="text-gray-500 dark:text-gray-400">({award.type})</span></span>
