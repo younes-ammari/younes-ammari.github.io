@@ -1,0 +1,472 @@
+'use client'
+
+import { useState, useEffect } from 'react'
+import { Button } from "@/components/ui/button"
+import { Card, CardContent, CardHeader, CardTitle, CardFooter } from "@/components/ui/card"
+import { Badge } from "@/components/ui/badge"
+import Image from 'next/image'
+import { Moon, Sun, Mail, Github, Linkedin, Calendar, ChevronRight, Eye, Code } from 'lucide-react'
+
+const workExperience = [
+  { 
+    id: 1, 
+    title: "Full Stack Developer", 
+    company: "HealthTech Solutions",
+    period: "2022 - Present",
+    description: "Developed and maintained various healthcare applications, integrating AI and machine learning models for improved patient care and diagnosis."
+  },
+  { 
+    id: 2, 
+    title: "Medical Intern", 
+    company: "City General Hospital",
+    period: "2021 - 2022",
+    description: "Rotated through various departments, gaining hands-on experience in patient care, diagnosis, and treatment planning."
+  },
+  { 
+    id: 3, 
+    title: "Research Assistant", 
+    company: "University Medical Center",
+    period: "2020 - 2021",
+    description: "Assisted in medical research projects, focusing on the application of AI in early disease detection and prevention."
+  },
+]
+
+const projects = [
+  {
+    id: 1,
+    title: "AI-Powered Diagnosis Assistant",
+    description: "An AI tool to assist doctors in diagnosing complex cases.",
+    image: "/placeholder.svg?height=100&width=100",
+    category: "Web",
+    sourceCode: "https://github.com/example/ai-diagnosis",
+  },
+  {
+    id: 2,
+    title: "Patient Management System",
+    description: "A comprehensive system for managing patient records and appointments.",
+    image: "/placeholder.svg?height=100&width=100",
+    category: "Desktop",
+    sourceCode: "https://github.com/example/patient-management",
+  },
+  {
+    id: 3,
+    title: "Medical Research Database",
+    description: "A centralized database for medical research papers and findings.",
+    image: "/placeholder.svg?height=100&width=100",
+    category: "Web",
+  },
+  {
+    id: 4,
+    title: "HealthTrack Mobile App",
+    description: "A mobile app for patients to track their health metrics and medication.",
+    image: "/placeholder.svg?height=100&width=100",
+    category: "Mobile",
+    sourceCode: "https://github.com/example/health-track",
+  },
+  {
+    id: 5,
+    title: "Medical Dashboard UI",
+    description: "A modern and intuitive UI design for a medical dashboard.",
+    image: "/placeholder.svg?height=100&width=100",
+    category: "UI/UX",
+  },
+]
+
+const blogPosts = [
+  {
+    id: 1,
+    title: "The Future of AI in Healthcare",
+    description: "Exploring how AI is revolutionizing the healthcare industry.",
+    image: "/placeholder.svg?height=200&width=400",
+  },
+  {
+    id: 2,
+    title: "Balancing Medicine and Technology",
+    description: "My journey as a doctor and developer, and how I combine both fields.",
+    image: "/placeholder.svg?height=200&width=400",
+  },
+  {
+    id: 3,
+    title: "Ethical Considerations in Medical AI",
+    description: "Discussing the ethical implications of AI in medical diagnosis and treatment.",
+    image: "/placeholder.svg?height=200&width=400",
+  },
+]
+
+const products = [
+  {
+    id: 1,
+    title: "MedAI Diagnostic Tool",
+    description: "An AI-powered diagnostic tool for medical professionals.",
+    image: "/placeholder.svg?height=100&width=100",
+    category: "Web",
+  },
+  {
+    id: 2,
+    title: "HealthTrack Wearable",
+    description: "A wearable device for continuous health monitoring.",
+    image: "/placeholder.svg?height=100&width=100",
+    category: "Apps",
+  },
+  {
+    id: 3,
+    title: "DocConnect Platform",
+    description: "A telemedicine platform connecting doctors and patients.",
+    image: "/placeholder.svg?height=100&width=100",
+    category: "Web",
+  },
+  {
+    id: 4,
+    title: "MedOffice Suite",
+    description: "A comprehensive desktop application for medical office management.",
+    image: "/placeholder.svg?height=100&width=100",
+    category: "Desktop",
+  },
+]
+
+const skills = [
+  { name: "Python", level: 90 },
+  { name: "React", level: 85 },
+  { name: "Node.js", level: 80 },
+  { name: "Machine Learning", level: 75 },
+  { name: "UI/UX Design", level: 70 },
+]
+
+const tools = ["VS Code", "PyCharm", "Git", "Docker", "Figma", "TensorFlow", "PyTorch"]
+
+const certifications = [
+  { name: "Full Stack Web Development", organization: "Udacity" },
+  { name: "Machine Learning", organization: "Coursera" },
+  { name: "UI/UX Design", organization: "Google" },
+]
+
+export function LandingPage() {
+  const [darkMode, setDarkMode] = useState(false)
+  const [activeFilter, setActiveFilter] = useState('all')
+  const [projectFilter, setProjectFilter] = useState('all')
+  const [productFilter, setProductFilter] = useState('all')
+
+  useEffect(() => {
+    if (darkMode) {
+      document.documentElement.classList.add('dark')
+    } else {
+      document.documentElement.classList.remove('dark')
+    }
+  }, [darkMode])
+
+  const filterButtons = [
+    { id: 'all', label: 'All' },
+    { id: 'projects', label: 'Projects' },
+    { id: 'experience', label: 'Experience' },
+    { id: 'blog', label: 'Blog' },
+    { id: 'products', label: 'Products' },
+  ]
+
+  const projectCategories = ['all', 'Mobile', 'Web', 'Desktop', 'UI/UX']
+  const productCategories = ['all', 'Apps', 'Web', 'Desktop']
+
+  return (
+    <div className={`min-h-screen ${darkMode ? 'dark' : ''}`}>
+      <div className="bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100 min-h-screen">
+        <Button
+          className="fixed top-4 right-4 z-10"
+          variant="outline"
+          size="icon"
+          onClick={() => setDarkMode(!darkMode)}
+        >
+          {darkMode ? <Sun className="h-[1.2rem] w-[1.2rem]" /> : <Moon className="h-[1.2rem] w-[1.2rem]" />}
+        </Button>
+
+        <header className="bg-white dark:bg-gray-800 shadow-md">
+          <div className="max-w-6xl mx-auto px-4 py-6">
+            <div className="flex items-center justify-between mb-6">
+              <div className="flex items-center">
+                <Image
+                  src="/placeholder.svg?height=80&width=80"
+                  alt="Profile"
+                  width={80}
+                  height={80}
+                  className="rounded-full mr-4"
+                />
+                <div>
+                  <h1 className="text-3xl font-bold">Dr. Developer</h1>
+                  <p className="text-xl text-gray-600 dark:text-gray-300">Medical Doctor & Full Stack Developer</p>
+                </div>
+              </div>
+              <div className="flex space-x-4">
+                <Button variant="ghost" size="icon">
+                  <Mail className="h-5 w-5" />
+                </Button>
+                <Button variant="ghost" size="icon">
+                  <Github className="h-5 w-5" />
+                </Button>
+                <Button variant="ghost" size="icon">
+                  <Linkedin className="h-5 w-5" />
+                </Button>
+              </div>
+            </div>
+            <div className="flex space-x-2 overflow-x-auto pb-2">
+              {filterButtons.map((button) => (
+                <Button
+                  key={button.id}
+                  variant={activeFilter === button.id ? "default" : "outline"}
+                  onClick={() => setActiveFilter(button.id)}
+                  size="sm"
+                >
+                  {button.label}
+                </Button>
+              ))}
+            </div>
+          </div>
+        </header>
+
+        <main className="max-w-6xl mx-auto px-4 py-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div className="md:col-span-2 space-y-8">
+              {(activeFilter === 'all' || activeFilter === 'experience') && (
+                <Card>
+                  <CardHeader>
+                    <CardTitle>Work Experience</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="relative border-l border-gray-200 dark:border-gray-700 ml-3">
+                      {workExperience.map((job, index) => (
+                        <div key={job.id} className="mb-10 ml-6">
+                          <span className="absolute flex items-center justify-center w-6 h-6 bg-blue-100 rounded-full -left-3 ring-8 ring-white dark:ring-gray-900 dark:bg-blue-900">
+                            <svg aria-hidden="true" className="w-3 h-3 text-blue-800 dark:text-blue-300" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                              <path fillRule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clipRule="evenodd"></path>
+                            </svg>
+                          </span>
+                          <h3 className="flex items-center mb-1 text-lg font-semibold text-gray-900 dark:text-white">
+                            {job.title} at {job.company}
+                            {index === 0 && <span className="bg-blue-100 text-blue-800 text-sm font-medium mr-2 px-2.5 py-0.5 rounded dark:bg-blue-900 dark:text-blue-300 ml-3">Latest</span>}
+                          </h3>
+                          <time className="block mb-2 text-sm font-normal leading-none text-gray-400 dark:text-gray-500">{job.period}</time>
+                          <p className="mb-4 text-base font-normal text-gray-500 dark:text-gray-400">{job.description}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
+              )}
+
+              {(activeFilter === 'all' || activeFilter === 'projects') && (
+                <Card>
+                  <CardHeader>
+                    <CardTitle>Projects</CardTitle>
+                    <div className="flex space-x-2 mt-2">
+                      {projectCategories.map((category) => (
+                        <Button
+                          key={category}
+                          variant={projectFilter === category ? "default" : "outline"}
+                          onClick={() => setProjectFilter(category)}
+                          size="sm"
+                        >
+                          {category}
+                        </Button>
+                      ))}
+                    </div>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="grid gap-4">
+                      {projects
+                        .filter(project => projectFilter === 'all' || project.category === projectFilter)
+                        .map((project) => (
+                          <Card key={project.id}>
+                            <CardContent className="p-4">
+                              <div className="flex items-center space-x-4">
+                                <Image
+                                  src={project.image}
+                                  alt={project.title}
+                                  width={100}
+                                  height={100}
+                                  className="rounded-lg"
+                                />
+                                <div className="flex-1">
+                                  <h3 className="text-xl font-semibold mb-2">{project.title}</h3>
+                                  <p className="text-gray-600 dark:text-gray-300 mb-2">{project.description}</p>
+                                  <div className="flex items-center space-x-2">
+                                    <Button size="sm">
+                                      <Eye className="mr-2 h-4 w-4" /> View
+                                    </Button>
+                                    {project.sourceCode && (
+                                      <Button size="sm" variant="outline">
+                                        <Code className="mr-2 h-4 w-4" /> Source
+                                      </Button>
+                                    )}
+                                  </div>
+                                </div>
+                              </div>
+                            </CardContent>
+                          </Card>
+                        ))}
+                    </div>
+                  </CardContent>
+                  <CardFooter>
+                    <Button variant="outline" className="w-full">
+                      View More Projects <ChevronRight className="ml-2 h-4 w-4" />
+                    </Button>
+                  </CardFooter>
+                </Card>
+              )}
+
+              {(activeFilter === 'all' || activeFilter === 'blog') && (
+                <Card>
+                  <CardHeader>
+                    <CardTitle>Blog Posts</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="grid gap-4">
+                      {blogPosts.map((post) => (
+                        <Card key={post.id}>
+                          {post.image && (
+                            <Image
+                              src={post.image}
+                              alt={post.title}
+                              width={400}
+                              height={200}
+                              className="w-full h-48 object-cover"
+                            />
+                          )}
+                          <CardContent className="p-4">
+                            <h3 className="text-xl font-semibold mb-2">{post.title}</h3>
+                            <p className="text-gray-600 dark:text-gray-300">{post.description}</p>
+                          </CardContent>
+                        </Card>
+                      ))}
+                    </div>
+                  </CardContent>
+                  <CardFooter>
+                    <Button variant="outline" className="w-full">
+                      View More Blog Posts <ChevronRight className="ml-2 h-4 w-4" />
+                    </Button>
+                  </CardFooter>
+                </Card>
+              )}
+
+              {(activeFilter === 'all' || activeFilter === 'products') && (
+                <Card>
+                  <CardHeader>
+                    <CardTitle>Products</CardTitle>
+                    <div className="flex space-x-2 mt-2">
+                      {productCategories.map((category) => (
+                        <Button
+                          key={category}
+                          variant={productFilter === category ? "default" : "outline"}
+                          onClick={() => setProductFilter(category)}
+                          size="sm"
+                        >
+                          {category}
+                        </Button>
+                      ))}
+                    </div>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="grid gap-4">
+                      {products
+                        .filter(product => productFilter === 'all' || product.category === productFilter)
+                        .map((product) => (
+                          <Card key={product.id}>
+                            <CardContent className="p-4">
+                              <div className="flex items-center space-x-4">
+                                <Image
+                                  src={product.image}
+                                  alt={product.title}
+                                  width={100}
+                                  height={100}
+                                  className="rounded-lg"
+                                />
+                                <div>
+                                  <h3 className="text-xl font-semibold mb-2">{product.title}</h3>
+                                  <p className="text-gray-600 dark:text-gray-300">{product.description}</p>
+                                </div>
+                              </div>
+                            </CardContent>
+                          </Card>
+                        ))}
+                    </div>
+                  </CardContent>
+                  <CardFooter>
+                    <Button variant="outline" className="w-full">
+                      View More Products <ChevronRight className="ml-2 h-4 w-4" />
+                    </Button>
+                  </CardFooter>
+                </Card>
+              )}
+            </div>
+
+            <div className="space-y-8">
+              <Card>
+                <CardHeader>
+                  <CardTitle>About Me</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-gray-600 dark:text-gray-300">
+                    As a medical doctor with a passion for technology, I bridge the gap between healthcare and software development. My unique background allows me to create innovative solutions that address real-world medical challenges, improving patient care and streamlining healthcare processes.
+                  </p>
+                </CardContent>
+              </Card>
+
+              <Card>
+                <CardHeader>
+                  <CardTitle>Skills</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  {skills.map((skill) => (
+                    <div key={skill.name} className="mb-4">
+                      <div className="flex justify-between mb-1">
+                        <span className="text-base font-medium text-gray-700 dark:text-gray-200">{skill.name}</span>
+                        <span className="text-sm font-medium text-gray-500 dark:text-gray-400">{skill.level}%</span>
+                      </div>
+                      <div className="w-full bg-gray-200 rounded-full h-2.5 dark:bg-gray-700">
+                        <div 
+                          className="bg-blue-600 h-2.5 rounded-full dark:bg-blue-500" 
+                          style={{ width: `${skill.level}%` }}
+                        ></div>
+                      </div>
+                    </div>
+                  ))}
+                </CardContent>
+              </Card>
+
+              <Card>
+                <CardHeader>
+                  <CardTitle>Tools & Technologies</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="flex flex-wrap gap-2">
+                    {tools.map((tool) => (
+                      <Badge key={tool} variant="secondary">{tool}</Badge>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card>
+                <CardHeader>
+                  <CardTitle>Certifications</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <ul className="space-y-2">
+                    {certifications.map((cert) => (
+                      <li key={cert.name} className="flex items-center">
+                        <svg className="w-4 h-4 mr-2 text-green-500 dark:text-green-400" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                          <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd"></path>
+                        </svg>
+                        <span>{cert.name} - <span className="text-gray-500 dark:text-gray-400">{cert.organization}</span></span>
+                      </li>
+                    ))}
+                  </ul>
+                </CardContent>
+              </Card>
+
+              <Button className="w-full">
+                <Calendar className="mr-2 h-4 w-4" /> Book a Consultation
+              </Button>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+  )
+}
