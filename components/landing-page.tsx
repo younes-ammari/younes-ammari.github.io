@@ -4,11 +4,12 @@ import { useState, useEffect, useRef, useCallback } from 'react'
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
-import CalendlyEmbed from "@/components/ui/CalendlyEmbed"
+import CalendlyEmbed from "@/components/CalendlyEmbed"
+import FilterButtonsNav from "@/components/FilterButtonsNav"
 import Image from 'next/image'
 import { Moon, Sun, Mail, Github, Linkedin, Calendar, ChevronRight, Eye, Code, PhoneCall, Check, AwardIcon, GraduationCap, X } from 'lucide-react'
-import { Progress } from './ui/progress'
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from './ui/tooltip'
+import { Progress } from '@/components/ui/progress'
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
 
 
 const placeholderImage = "/./assets/images/placeholder.jpg";
@@ -430,7 +431,7 @@ export default function LandingPage() {
               <div className="flex flex-col sm:flex-row items-center justify-between mb-6 space-y-4 sm:space-y-0">
                 {/* Profile Image and Info */}
                 <div className="flex items-center flex-wrap justify-center sm:justify-start text-center sm:text-left">
-                  <Image unoptimized 
+                  <Image unoptimized
                     src={profileImage}
                     alt="Profile"
                     width={80}  // Adjust width for smaller screens
@@ -446,7 +447,7 @@ export default function LandingPage() {
                 </div>
 
                 {/* Buttons */}
-                <div className="flex space-x-2 sm:space-x-4 flex-wrap justify-center">
+                <div className="flex space-x-2 sm:space-x-4 flex-wrap justify-end">
                   {/* Social and Mode Switch Buttons */}
                   {/* <Button variant="ghost" size="icon" onClick={() => window.open(urls.phone, '_blank')}>
                   <PhoneCall className="h-5 w-5" />
@@ -490,9 +491,15 @@ export default function LandingPage() {
                 </div>
               </div>
 
-              {/* Filter Buttons */}
-              <div className="flex space-x-2 overflow-x-auto pb-2 justify-center sm:justify-start">
-                {filterButtons.map((button, index) => (
+              <FilterButtonsNav
+                  filterButtons={filterButtons}
+                  setActiveFilter={setActiveFilter}
+                  activeFilter={activeFilter}
+                />
+              <div className="flex space-x-2 overflow-x-auto pb-2 justify-center sm:justify-center">
+                {/* Filter Buttons */}
+                
+                {/* {filterButtons.map((button, index) => (
                   <Button
                     key={button.id}
                     variant={activeFilter === button.id ? "default" : "outline"}
@@ -501,7 +508,7 @@ export default function LandingPage() {
                   >
                     {button.label}
                   </Button>
-                ))}
+                ))} */}
               </div>
             </div>
           </header>
@@ -605,7 +612,7 @@ export default function LandingPage() {
                                 <div className="flex items-center space-x-4">
                                   {project.image && (
                                     <div className="h-40 relative w-48"> {/* Adjust height to 96 as an example */}
-                                      <Image unoptimized 
+                                      <Image unoptimized
                                         src={project.image}
                                         alt={project.title}
                                         layout="fill"
@@ -657,7 +664,7 @@ export default function LandingPage() {
                           .map((post, index) => (
                             <Card key={index} style={{ cursor: 'pointer' }}>
                               {post.image && (
-                                <Image unoptimized 
+                                <Image unoptimized
                                   src={post.image}
                                   alt={post.title}
                                   width={400}
@@ -707,7 +714,7 @@ export default function LandingPage() {
                             <Card style={{ cursor: 'pointer' }} key={index} onClick={() => window.open(product.url, '_blank')}>
                               <CardContent className="p-4">
                                 <div className="flex items-center space-x-4">
-                                  <Image unoptimized 
+                                  <Image unoptimized
                                     src={product.image}
                                     alt={product.title}
                                     width={100}
@@ -814,7 +821,7 @@ export default function LandingPage() {
                     <CardTitle>Github</CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <Image unoptimized 
+                    <Image unoptimized
                       src={`/./assets/images/gh-${darkMode ? "dark" : "light"}.png`}
                       alt="github"
                       layout="responsive" // Ensure the image maintains its aspect ratio
