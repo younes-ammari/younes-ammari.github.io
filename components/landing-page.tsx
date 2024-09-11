@@ -183,7 +183,8 @@ const products = [
     title: "GenAI v2.0 | Ultimate Generative AI Application (iOS & Android)",
     description: "An advanced generative AI application for iOS & Android.",
     // image: "https://codecanyon.img.customer.envatousercontent.com/files/494790569/cover.jpg?auto=compress%2Cformat&q=80&fit=crop&crop=top&max-h=8000&max-w=590&s=df7cb6d3dd5646340268431344aed404", // Replace with actual image URL or path
-    image: "https://s3.envato.com/files/494790569/screens.jpg", // Replace with actual image URL or path
+    // image: "https://s3.envato.com/files/494790569/screens.jpg", // Replace with actual image URL or path
+    image:"https://market-resized.envatousercontent.com/codecanyon.net/files/497385751/cover.jpg?auto=format&q=94&cf_fit=crop&gravity=top&h=8000&w=590&s=b3e5f7c9d3c01eb15c2b3d1f1a5bd977826276c8a1d41f7a2fd93003f68201f2",
     category: "Mobile",
     url: "https://codecanyon.net/item/genai-v20-ultimate-generative-ai-application/51762615", // Replace with actual URL
   },
