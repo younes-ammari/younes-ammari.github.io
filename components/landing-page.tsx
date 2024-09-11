@@ -629,10 +629,12 @@ export default function LandingPage() {
                           .map((project, index) => (
                             <Card key={index}>
                               <CardContent className="p-4">
-                                <div className="flex items-center space-x-4">
+                                <div className="flex flex-col md:flex-row items-center md:items-start md:space-x-4 space-y-4 md:space-y-0">
+                                  {/* Image */}
                                   {project.image && (
-                                    <div className="h-40 relative w-48"> {/* Adjust height to 96 as an example */}
-                                      <Image unoptimized
+                                    <div className="relative w-full md:w-48 h-40">
+                                      <Image
+                                        unoptimized
                                         src={project.image}
                                         alt={project.title}
                                         layout="fill"
@@ -642,17 +644,18 @@ export default function LandingPage() {
                                     </div>
                                   )}
 
-                                  <div className="flex-1">
+                                  {/* Title, Description, and Buttons */}
+                                  <div className="flex-1 text-center md:text-left">
                                     <h3 className="text-xl font-semibold mb-2">{project.title}</h3>
                                     <p className="text-gray-600 dark:text-gray-300 mb-2">{project.description}</p>
-                                    <div className="flex items-center space-x-2">
+                                    <div className="flex justify-center md:justify-start items-center space-x-2">
                                       {project.url && (
-                                        <Button size="sm" onClick={() => window.open(project.url, '_blank')} >
+                                        <Button size="sm" onClick={() => window.open(project.url, '_blank')}>
                                           <Eye className="mr-2 h-4 w-4" /> View
                                         </Button>
                                       )}
                                       {project.sourceCode && (
-                                        <Button size="sm" variant="outline" onClick={() => window.open(project.sourceCode, '_blank')} >
+                                        <Button size="sm" variant="outline" onClick={() => window.open(project.sourceCode, '_blank')}>
                                           <Code className="mr-2 h-4 w-4" /> Source
                                         </Button>
                                       )}
@@ -664,6 +667,7 @@ export default function LandingPage() {
                           ))}
                       </div>
                     </CardContent>
+
                     {activeFilter === 'All' && <CardFooter>
                       <Button onClick={() => viewMoreHandler("projects")} variant="outline" className="w-full">
                         View More Projects <ChevronRight className="ml-2 h-4 w-4" />
@@ -731,17 +735,24 @@ export default function LandingPage() {
                           .filter(product => productFilter === 'All' || product.category === productFilter)
                           .slice(0, activeFilter === 'All' ? 3 : undefined)
                           .map((product, index) => (
-                            <Card style={{ cursor: 'pointer' }} key={index} onClick={() => window.open(product.url, '_blank')}>
+                            <Card
+                              style={{ cursor: 'pointer' }}
+                              key={index}
+                              onClick={() => window.open(product.url, '_blank')}
+                            >
                               <CardContent className="p-4">
-                                <div className="flex items-center space-x-4">
-                                  <Image unoptimized
+                                <div className="flex flex-col md:flex-row items-center md:space-x-4 space-y-4 md:space-y-0">
+                                  {/* Image */}
+                                  <Image
+                                    unoptimized
                                     src={product.image}
                                     alt={product.title}
                                     width={100}
                                     height={100}
                                     className="rounded-lg"
                                   />
-                                  <div>
+                                  {/* Title and Description */}
+                                  <div className="text-center md:text-left">
                                     <h3 className="text-xl font-semibold mb-2">{product.title}</h3>
                                     <p className="text-gray-600 dark:text-gray-300">{product.description}</p>
                                   </div>
@@ -751,6 +762,7 @@ export default function LandingPage() {
                           ))}
                       </div>
                     </CardContent>
+
                     {activeFilter === 'All' && <CardFooter>
                       <Button onClick={() => viewMoreHandler("products")} variant="outline" className="w-full">
                         View More Products <ChevronRight className="ml-2 h-4 w-4" />

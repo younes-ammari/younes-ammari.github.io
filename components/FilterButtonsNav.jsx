@@ -44,7 +44,7 @@ export default function FilterButtonsNav({ filterButtons, activeFilter, setActiv
             </div>
             <div className="flex sm:hidden">
                 <Sheet open={open} onOpenChange={setOpen}>
-                    <SheetContent side="right">
+                    <SheetContent side="bottom">
                         <SheetHeader>
                             <SheetTitle>Younes AMMARI</SheetTitle>
                         </SheetHeader>
@@ -52,7 +52,7 @@ export default function FilterButtonsNav({ filterButtons, activeFilter, setActiv
                         <SheetDescription className="text-center">
                             Medical Doctor & Full Stack Developer
                         </SheetDescription>
-                        <div className="grid gap-4 py-4">
+                        <div className="grid gap-4 py-4 overflow-y-scroll flex-1" >
                             {filterButtons.map((button) => (
                                 <Button
                                     key={button.id}
