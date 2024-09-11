@@ -749,7 +749,8 @@ export default function LandingPage() {
                                         src={product.image}
                                         alt={product.title}
                                         layout="fill"
-                                        objectFit="cover"
+                                        objectFit="contain"
+                                        // style={{objectFit:"contain"}}
                                         className="rounded-lg"
                                       />
                                     </div>
