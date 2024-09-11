@@ -61,19 +61,33 @@ const projects = [
     url: "https://play.google.com/store/apps/details?id=com.devyounes.medconsult&hl=en",
   },
   {
+    title: "Mataa",
+    description: "Mataa is a project that was developed in the Hajj and Umrah challenge competition and aims to solve the luggage problem of pilgrims and Umrah performers.",
+    category: "Web",
+    url: "https://mataa.onrender.com/",
+    image: "/./assets/images/mataa.webp",
+  },
+  {
+    title: "Virtual AI Patient",
+    description: "A new way dedicated to medical students in order to help them practice on their virtual patient so that they can act more professionally and much faster when they face similar cases in reality.",
+    image: "https://vaip.onrender.com/static/img/screenshot.png",
+    category: "Web",
+    url: "https://vaip.onrender.com",
+  },
+  {
+    title: "My Medical Wallet",
+    description: "My Medical Wallet is directed to cancer patients to allow them to store their medical records & scans in one place.",
+    category: "Web",
+    url: "https://medical-wallet.ml/",
+    image: "/./assets/images/wallet.webp",
+  },
+  {
     title: "Skin Disease Detection Platform",
     description: "An application that uses ML models to detect skin diseases from user-uploaded images.",
     image: "https://github.com/younes-ammari/MedAI/raw/main/screenshot.png",
     category: "Web",
     url: "https://medai.onrender.com",
     sourceCode: "https://github.com/younes-ammari/MedAI"
-  },
-  {
-    title: "VAIP: Virtual AI Patient",
-    description: "Uses ChatGPT LLM to simulate realistic patient interactions for training medical professionals and students.",
-    image: "https://vaip.onrender.com/static/img/screenshot.png",
-    category: "Web",
-    url: "https://vaip.onrender.com",
   },
   {
     title: "Medical Calculations Repository",
@@ -271,12 +285,12 @@ const certifications = [
   { name: "Soft Skills Training", organization: "Souf Academy", type: "Soft" },
 ];
 const awards = [
-  { id: 1, name: "Top 5 Best Projects in Generative AI Hackathon (Virtual AI Patient)", type: "International", period: "2024" },
-  { id: 2, name: "Top 60 projects among 222 in Hajj & Umrah Challenge (Mataa project)", type: "International", period: "2023" },
-  { id: 3, name: "1st place at Algeria Junior Entrepreneurs Competition", type: "National", period: "2022" },
-  { id: 4, name: "3rd place at Desert Impact Hackathon", type: "National", period: "2021" },
-  { id: 5, name: "1st place at TAHADIGIMACT Hackathon", type: "National", period: "2020" },
-  { id: 6, name: "2nd place at Startup Weekend Sidi Bel-Abbes Competition", type: "National", period: "2019" },
+  { id: 1, name: "Top 5 Best Projects in Generative AI Hackathon (Virtual AI Patient)", type: "International", period: "" },
+  { id: 2, name: "Top 60 projects among 222 in Hajj & Umrah Challenge (Mataa project)", type: "International", period: "" },
+  { id: 3, name: "1st place at Algeria Junior Entrepreneurs Competition", type: "National", period: "" },
+  { id: 4, name: "3rd place at Desert Impact Hackathon", type: "National", period: "" },
+  { id: 5, name: "1st place at TAHADIGIMACT Hackathon", type: "National", period: "" },
+  { id: 6, name: "2nd place at Startup Weekend Sidi Bel-Abbes Competition", type: "National", period: "" },
 ];
 const tools = [
   "VS Code",
@@ -822,7 +836,7 @@ export default function LandingPage() {
                 )}
 
 
-                {activeFilter === 'All'  &&(<Card>
+                {activeFilter === 'All' && (<Card>
                   <CardHeader>
                     <CardTitle>Github</CardTitle>
                   </CardHeader>
