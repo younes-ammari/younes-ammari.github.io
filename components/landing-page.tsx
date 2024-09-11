@@ -79,7 +79,7 @@ const projects = [
     title: "Medical Calculations Repository",
     description: "A comprehensive Python repository dedicated to medical calculations, including tools like GCS Score Calculator, Blood Pressure Calculator, and BMI Calculator.",
     category: "Web",
-    url: "google.com",
+    url: "https://github.com/younes-ammari/medical-calculations",
     sourceCode: "https://github.com/younes-ammari/medical-calculations"
   },
   {
@@ -139,22 +139,28 @@ const blogPosts = [
     id: 1,
     title: "The Future of AI in Healthcare",
     description: "Exploring how AI is revolutionizing the healthcare industry.",
-    image: placeholderImage,
-    url: "google.com",
+    image: undefined,
+    // image: placeholderImage,
+    url: undefined,
+    // url: "google.com",
   },
   {
     id: 2,
     title: "Balancing Medicine and Technology",
     description: "My journey as a doctor and developer, and how I combine both fields.",
-    image: placeholderImage,
-    url: "google.com",
+    image: undefined,
+    // image: placeholderImage
+    url: undefined,
+    // url: "google.com",
   },
   {
     id: 3,
     title: "Ethical Considerations in Medical AI",
     description: "Discussing the ethical implications of AI in medical diagnosis and treatment.",
-    image: placeholderImage,
-    url: "google.com",
+    // image: placeholderImage,
+    image: undefined,
+    url: undefined,
+    // url: "google.com",
   }
 ];
 const products = [
@@ -492,13 +498,13 @@ export default function LandingPage() {
               </div>
 
               <FilterButtonsNav
-                  filterButtons={filterButtons}
-                  setActiveFilter={setActiveFilter}
-                  activeFilter={activeFilter}
-                />
+                filterButtons={filterButtons}
+                setActiveFilter={setActiveFilter}
+                activeFilter={activeFilter}
+              />
               <div className="flex space-x-2 overflow-x-auto pb-2 justify-center sm:justify-center">
                 {/* Filter Buttons */}
-                
+
                 {/* {filterButtons.map((button, index) => (
                   <Button
                     key={button.id}
@@ -672,7 +678,7 @@ export default function LandingPage() {
                                   className="w-full h-48 object-cover"
                                 />
                               )}
-                              <CardContent onClick={() => window.open(post.url, '_blank')} className="p-4">
+                              <CardContent onClick={() => { if (post.url) { window.open(post.url, '_blank') } }} className="p-4">
                                 <h3 className="text-xl font-semibold mb-2">{post.title}</h3>
                                 <p className="text-gray-600 dark:text-gray-300">{post.description}</p>
                               </CardContent>
