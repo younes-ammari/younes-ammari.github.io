@@ -430,7 +430,7 @@ export default function LandingPage() {
               <div className="flex flex-col sm:flex-row items-center justify-between mb-6 space-y-4 sm:space-y-0">
                 {/* Profile Image and Info */}
                 <div className="flex items-center flex-wrap justify-center sm:justify-start text-center sm:text-left">
-                  <Image
+                  <Image unoptimized 
                     src={profileImage}
                     alt="Profile"
                     width={80}  // Adjust width for smaller screens
@@ -605,7 +605,7 @@ export default function LandingPage() {
                                 <div className="flex items-center space-x-4">
                                   {project.image && (
                                     <div className="h-40 relative w-48"> {/* Adjust height to 96 as an example */}
-                                      <Image
+                                      <Image unoptimized 
                                         src={project.image}
                                         alt={project.title}
                                         layout="fill"
@@ -657,7 +657,7 @@ export default function LandingPage() {
                           .map((post, index) => (
                             <Card key={index} style={{ cursor: 'pointer' }}>
                               {post.image && (
-                                <Image
+                                <Image unoptimized 
                                   src={post.image}
                                   alt={post.title}
                                   width={400}
@@ -707,7 +707,7 @@ export default function LandingPage() {
                             <Card style={{ cursor: 'pointer' }} key={index} onClick={() => window.open(product.url, '_blank')}>
                               <CardContent className="p-4">
                                 <div className="flex items-center space-x-4">
-                                  <Image
+                                  <Image unoptimized 
                                     src={product.image}
                                     alt={product.title}
                                     width={100}
@@ -814,7 +814,7 @@ export default function LandingPage() {
                     <CardTitle>Github</CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <Image
+                    <Image unoptimized 
                       src={`/./assets/images/gh-${darkMode ? "dark" : "light"}.png`}
                       alt="github"
                       layout="responsive" // Ensure the image maintains its aspect ratio
