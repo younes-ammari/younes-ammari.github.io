@@ -822,7 +822,7 @@ export default function LandingPage() {
                 )}
 
 
-                <Card>
+                {activeFilter === 'All'  &&(<Card>
                   <CardHeader>
                     <CardTitle>Github</CardTitle>
                   </CardHeader>
@@ -836,7 +836,7 @@ export default function LandingPage() {
                       className="w-full h-auto rounded"
                     />
                   </CardContent>
-                </Card>
+                </Card>)}
 
               </div>
 
