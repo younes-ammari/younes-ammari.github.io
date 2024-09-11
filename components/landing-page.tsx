@@ -743,14 +743,16 @@ export default function LandingPage() {
                               <CardContent className="p-4">
                                 <div className="flex flex-col md:flex-row items-center md:space-x-4 space-y-4 md:space-y-0">
                                   {/* Image */}
-                                  <Image
-                                    unoptimized
-                                    src={product.image}
-                                    alt={product.title}
-                                    width={100}
-                                    height={100}
-                                    className="rounded-lg"
-                                  />
+                                  <div className="relative w-full md:w-48 h-40">
+                                      <Image
+                                        unoptimized
+                                        src={product.image}
+                                        alt={product.title}
+                                        layout="fill"
+                                        objectFit="cover"
+                                        className="rounded-lg"
+                                      />
+                                    </div>
                                   {/* Title and Description */}
                                   <div className="text-center md:text-left">
                                     <h3 className="text-xl font-semibold mb-2">{product.title}</h3>
