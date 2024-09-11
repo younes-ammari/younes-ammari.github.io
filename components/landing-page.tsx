@@ -11,7 +11,7 @@ import { Progress } from './ui/progress'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from './ui/tooltip'
 
 
-const placeholderImage = "https://i.sstatic.net/y9DpT.jpg";
+const placeholderImage = "/./assets/images/placeholder.jpg";
 const educations = [
   {
     id: 1,
