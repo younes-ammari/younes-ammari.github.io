@@ -70,9 +70,9 @@ const projects = [
   {
     title: "Virtual AI Patient",
     description: "A new way dedicated to medical students in order to help them practice on their virtual patient so that they can act more professionally and much faster when they face similar cases in reality.",
-    image: "https://vaip.onrender.com/static/img/screenshot.png",
     category: "Web",
     url: "https://vaip.onrender.com",
+    image: "/./assets/images/vaip.png",
   },
   {
     title: "My Medical Wallet",
