@@ -608,7 +608,7 @@ export default function LandingPage() {
                   <Card>
                     <CardHeader>
                       <CardTitle>Projects</CardTitle>
-                      <div className="flex space-x-2 mt-2">
+                      <div className="flex flex-row space-x-2 mt-2 flex-wrap">
                         {projectCategories.map((category) => (
                           <Button
                             key={category}
