@@ -609,7 +609,7 @@ export default function LandingPage() {
                   <Card>
                     <CardHeader>
                       <CardTitle>Projects</CardTitle>
-                      <div className="flex flex-row space-x-2 mt-2 flex-wrap">
+                      <div className="flex flex-row space-y-2 space-x-2 mt-2 flex-wrap">
                         {projectCategories.map((category) => (
                           <Button
                             key={category}
@@ -750,7 +750,7 @@ export default function LandingPage() {
                                         src={product.image}
                                         alt={product.title}
                                         layout="fill"
-                                        objectFit="contain"
+                                        objectFit="cover"
                                         // style={{objectFit:"contain"}}
                                         className="rounded-lg"
                                       />
