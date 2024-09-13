@@ -609,7 +609,7 @@ export default function LandingPage() {
                   <Card>
                     <CardHeader>
                       <CardTitle>Projects</CardTitle>
-                      <div className="flex flex-row space-y-2 space-x-2 mt-2 flex-wrap">
+                      <div className="flex flex-wrap gap-2 justify-start mt-2 ">
                         {projectCategories.map((category) => (
                           <Button
                             key={category}
@@ -717,7 +717,7 @@ export default function LandingPage() {
                   <Card>
                     <CardHeader>
                       <CardTitle>Products</CardTitle>
-                      <div className="flex space-x-2 mt-2">
+                      <div className="flex flex-wrap gap-2 justify-start mt-2 ">
                         {productCategories.map((category) => (
                           <Button
                             key={category}
@@ -779,7 +779,7 @@ export default function LandingPage() {
                   <Card>
                     <CardHeader>
                       <CardTitle>Certifications & Courses</CardTitle>
-                      <div className="flex space-x-2 mt-2">
+                      <div className="flex flex-wrap gap-2 justify-start mt-2 ">
                         {certCategories.map((category) => (
                           <Button
                             key={category}
@@ -820,7 +820,7 @@ export default function LandingPage() {
                   <Card>
                     <CardHeader>
                       <CardTitle>Skills</CardTitle>
-                      <div className="flex space-x-2 mt-2">
+                      <div className="flex flex-wrap gap-2 justify-start mt-2 ">
                         {skillCategories.map((category) => (
                           <Button
                             key={category}
@@ -834,7 +834,7 @@ export default function LandingPage() {
                       </div>
                     </CardHeader>
                     <CardContent>
-                      <div className="grid grid-cols-2 gap-4">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         {skills
                           .filter(skill => skillFilter === 'All' || skill.type === skillFilter)
                           .map((skill) => (
