@@ -6,6 +6,7 @@ export function cn(...inputs: ClassValue[]) {
 }
 
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const getUniqueCategories = (data: any[], key: string): string[] => {
   const categories = data.map((item) => item[key]);
   return ["All", ...Array.from(new Set(categories))];
