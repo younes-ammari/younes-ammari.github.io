@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "../../styles/globals.css";
-import { TooltipProvider } from "@/components/ui/tooltip";
+import Providers from "@/providers";
+import Header from "@/features/landing-page/header";
+import ScrollToTop from "@/components/scroll-to-top";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -20,18 +22,38 @@ export const metadata: Metadata = {
 
 export default function RootLayout({
   children,
+  awards,
+  calendly,
+  technology
 }: Readonly<{
   children: React.ReactNode;
+  awards: React.ReactNode;
+  calendly: React.ReactNode;
+  technology: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
+        <Providers>
+          <main className="min-h-screen">
+            <Header />
+            <div className="max-w-6xl mx-auto px-4 py-4 pb-16 ">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                {children}
 
-        <TooltipProvider>
-          {children}
-        </TooltipProvider>
+                <div className="space-y-6">
+                  {technology}
+                  {awards}
+                  {calendly}
+                </div>
+
+                <ScrollToTop />
+              </div>
+            </div>
+          </main>
+        </Providers>
       </body>
     </html>
   );

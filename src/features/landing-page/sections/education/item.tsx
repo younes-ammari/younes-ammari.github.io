@@ -11,9 +11,12 @@ export default function EducationItem({
 }: EducationItemProps) {
     return (
         <div className="mb-10 ml-6">
-            <span className="p-1 absolute flex items-center justify-center w-6 h-6 bg-blue-100 rounded-full -left-3 ring-2 ring-white dark:ring-gray-900 dark:bg-blue-900">
-                <GraduationCap />
+             <span className="absolute flex items-center p-1 justify-center w-6 h-6 rounded-full -left-3 ring-2 ring-orange-400 bg-orange-200 dark:ring-orange-500 dark:bg-orange-400">
+                <GraduationCap className="text-orange-600 dark:text-orange-100" />
             </span>
+            {/* <span className="p-1 absolute flex items-center justify-center w-6 h-6 bg-blue-100 rounded-full -left-3 ring-2 ring-white dark:ring-gray-900 dark:bg-blue-900">
+                <GraduationCap />
+            </span> */}
             <h3 className="flex items-center mb-1 text-lg font-semibold text-gray-900 dark:text-white">
                 {item.title} at {item.institution}
             </h3>

@@ -1,3 +1,5 @@
+"use client"
+
 import React, { useState } from "react";
 import { Moon, Sun, Mail, Github, Linkedin, Calendar, ChevronRight, Eye, Code, PhoneCall, Check, AwardIcon, GraduationCap, X, List } from 'lucide-react'
 import { Button } from "@/components/ui/button"
@@ -23,7 +25,7 @@ export default function FilterButtonsNav({ filterButtons, activeFilter, setActiv
     return (
         <div className="flex items-center justify-center">
             {/* Filter buttons for larger screens */}
-            <div className="hidden sm:flex space-x-2 sm:space-x-4 flex-wrap justify-center">
+            <div className="hidden sm:flex gap-2 flex-wrap justify-center">
                 {filterButtons.map((button) => (
                     <Button
                         key={button.id}
@@ -46,20 +48,20 @@ export default function FilterButtonsNav({ filterButtons, activeFilter, setActiv
                 <Sheet open={open} onOpenChange={setOpen}>
                     <SheetContent side="bottom">
                         <SheetHeader>
-                            <SheetTitle>Younes AMMARI</SheetTitle>
+                            <SheetTitle className="text-center">Younes AMMARI</SheetTitle>
                         </SheetHeader>
-                        {/* Suggested code may be subject to a license. Learn more: ~LicenseLog:2395835826. */}
                         <SheetDescription className="text-center">
                             Medical Doctor & Full Stack Developer
                         </SheetDescription>
-                        <div className="grid gap-4 py-4 overflow-y-scroll flex-1" >
+
+                        <div className="px-4 grid gap-4 py-4 overflow-y-scroll flex-1" >
                             {filterButtons.map((button) => (
                                 <Button
                                     key={button.id}
                                     variant={activeFilter === button.id ? "default" : "outline"}
                                     onClick={() => { setActiveFilter(button.id); setOpen(false) }}
                                     size="sm"
-                                >
+                                    >
                                     {button.label}
                                 </Button>
                             ))}

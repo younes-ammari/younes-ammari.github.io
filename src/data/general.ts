@@ -1,10 +1,11 @@
 
 export const skills = [
     { name: "Python", level: 95, type: "Technical" },
-    { name: "React", level: 89, type: "Technical" },
-    { name: "Node.js", level: 80, type: "Technical" },
+    { name: "Reactjs", level: 89, type: "Technical" },
+    { name: "Nextjs", level: 89, type: "Technical" },
     { name: "Machine Learning", level: 65, type: "Technical" },
     { name: "UI/UX Design", level: 70, type: "Technical" },
+    { name: "Node.js", level: 80, type: "Technical" },
     { name: "Clinical Assessment", level: 90, type: "Clinical" },
     { name: "Patient Care", level: 85, type: "Clinical" },
     { name: "Medical Procedures", level: 83, type: "Clinical" },
@@ -14,8 +15,8 @@ export const skills = [
     { name: "Leadership", level: 82, type: "Soft" },
     { name: "Teamwork", level: 91, type: "Soft" },
     { name: "Flexibility", level: 77, type: "Soft" },
-  ];
-  export const certifications = [
+];
+export const certifications = [
     { name: "Full Stack Web Development", organization: "Udacity", type: "Technical" },
     { name: "Machine Learning", organization: "Coursera", type: "Technical" },
     { name: "UI/UX Design", organization: "Google", type: "Technical" },
@@ -33,38 +34,38 @@ export const skills = [
     { name: "B2+ English Certificate", organization: "EF Standard English Test – EF SET", type: "Soft" },
     { name: "Africa Code Week Workshop", organization: "World Learning (STEAM days)", type: "Technical" },
     { name: "Soft Skills Training", organization: "Souf Academy", type: "Soft" },
-  ];
-  export const awards = [
+];
+export const awards = [
     { id: 1, name: "Top 5 Best Projects in Generative AI Hackathon (Virtual AI Patient)", type: "International", period: "" },
     { id: 2, name: "Top 60 projects among 222 in Hajj & Umrah Challenge (Mataa project)", type: "International", period: "" },
     { id: 3, name: "1st place at Algeria Junior Entrepreneurs Competition", type: "National", period: "" },
     { id: 4, name: "3rd place at Desert Impact Hackathon", type: "National", period: "" },
     { id: 5, name: "1st place at TAHADIGIMACT Hackathon", type: "National", period: "" },
     { id: 6, name: "2nd place at Startup Weekend Sidi Bel-Abbes Competition", type: "National", period: "" },
-  ];
-  export const tools = [
+];
+export const tools = [
     "VS Code",
+    "Cursor",
     "PyCharm",
+    "Python",
     "Git",
     "Docker",
     "Figma",
-    "TensorFlow",
-    "PyTorch",
-    "Next.js",
-    "Electron",
+    "NextJs",
     "React Native",
-    "Tamagui",
+    "ElectronJS",
+    "Tailwindcss",
     "shadcn",
-  ];
-  export const profileImage = "/assets/images/profile-image.jpg";
-  export const urls = {
-    phone: "tel:+2126",
+];
+export const profileImage = "/assets/images/profile-image.jpg";
+export const urls = {
+    phone: "00213669733869",
     x: "https://x.com/younes_ammari99",
     email: "mailto:dev.younes.ammari@gmail.com",
     github: "https://github.com/younes-ammari?subject=Collaboration%20Opportunity%20with%20Younes%20Ammari",
     linkedIn: "https://www.linkedin.com/in/younes-ammari/",
-  };
-  export const filterButtons = [
+};
+export const filterButtons = [
     { id: 'All', label: 'All' },
     { id: 'experience', label: 'Experience' },
     { id: 'projects', label: 'Projects' },
@@ -72,6 +73,6 @@ export const skills = [
     { id: 'blog', label: 'Blog' },
     { id: 'certificats', label: 'Certificats' },
     { id: 'skills', label: 'Skills' },
-  ];
-  
+];
+
 

@@ -49,14 +49,14 @@ export default function ProjectsSection({
                                     <div className="flex flex-col md:flex-row items-center md:items-start md:space-x-4 space-y-4 md:space-y-0">
                                         {/* Image */}
                                         {project.image && (
-                                            <div className="relative w-full md:w-48 h-40">
+                                            <div className="relative h-40 w-full md:w-5/12">
                                                 <Image
                                                     unoptimized
+                                                    width={700}  // This will act as the aspect ratio reference
+                                                    height={700}
                                                     src={project.image}
                                                     alt={project.title}
-                                                    width={500}
-                                                    height={500}
-                                                    className="rounded-lg object-cover"
+                                                    className="rounded-lg w-full h-full object-cover"
                                                 />
                                             </div>
                                         )}

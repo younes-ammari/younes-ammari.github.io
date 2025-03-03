@@ -3,7 +3,7 @@ import React from 'react'
 
 export default function AboutMe() {
     return (
-        <Card className='bg-red-400'>
+        <Card>
             <CardHeader>
                 <CardTitle>About Me</CardTitle>
             </CardHeader>
