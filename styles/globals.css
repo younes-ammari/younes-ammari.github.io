@@ -2,6 +2,16 @@
 @tailwind components;
 @tailwind utilities;
 
+/* @plugin "tailwindcss-animate";
+
+@custom-variant dark (&:is(.dark *)); */
+
+@theme {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+
 @layer base {
   :root {
     --background: 0 0% 100%;
