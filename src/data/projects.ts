@@ -9,6 +9,13 @@ type Project = {
 
 export const projects: Project[] = [
     {
+        title: "MedColl: Conduites Médicales",
+        description: "MedCOLL is an innovative application designed to provide a comprehensive collection of medical guidelines.",
+        image: "https://play-lh.googleusercontent.com/Yz8xEFUNNsf2YfVBpGlqkDckYbmpcIunmh2-1qv3PDlFwdOuOnBG74QLKy6h6QRCRLM=w416-h235-rw",
+        category: "Mobile",
+        url: "https://play.google.com/store/apps/details?id=com.shihabsoft.medcoll",
+    },
+    {
         title: "MedConsult - Mobile Application",
         description: "A medical appointments app that automates scheduling and days between consultations.",
         image: "https://play-lh.googleusercontent.com/U39997Q7CHX28QE9L-V0QCQZHrg5etx27Iy4k5BfgXFKfIi9OUUd2FoBvJoZQUjMVKQn=w240-h480-rw",
