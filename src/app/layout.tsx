@@ -4,6 +4,7 @@ import "../../styles/globals.css";
 import Providers from "@/providers";
 import Header from "@/features/landing-page/header";
 import ScrollToTop from "@/components/scroll-to-top";
+import MyCVCard from "@/components/my-cv-card";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -61,6 +62,7 @@ export default function RootLayout({
                 {children}
 
                 <div className="space-y-6">
+                  <MyCVCard/>
                   {technology}
                   {awards}
                   {calendly}
