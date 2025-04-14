@@ -8,6 +8,13 @@ export type Job = {
 
 export const workExperience: Job[] = [
     {
+        id: 0,
+        title: "Prompt engineer - Web Developer",
+        company: "Riyadh, Saudi Arabia — ALLAM Challenge",
+        period: " Jun 2024 - Nov 2024",
+        description: "Participated in the "ALLAM" Challenge by Tuwaiq Academy, SDAIA, and the Saudi Federation for Cybersecurity, focusing on advancing Arabic language technology through AI. Gained hands-on experience in training and fine-tuning LLMs for Arabic, collaborating with 600+ participants from 17 countries to develop AI-driven solutions for education and business.",
+    },
+    {
         id: 1,
         title: "Medical Intern",
         company: "Setif — Saadna Abdenour University Hospital Center",
