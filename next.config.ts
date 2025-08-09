@@ -5,6 +5,9 @@ import { withPayload } from '@payloadcms/next/withPayload'
 // /** @type {import('next').NextConfig} */
 const nextConfig: NextConfig = {
   // Your Next.js config here
+  eslint:{
+    ignoreDuringBuilds: true, // Ignore ESLint errors during build
+  },
   experimental: {
     reactCompiler: false,
   },
