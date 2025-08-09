@@ -8,7 +8,6 @@
     "start": "next start",
     "lint": "next lint"
   },
-  "type": "module",
   "dependencies": {
     "@payloadcms/db-postgres": "^3.42.0",
     "@payloadcms/next": "^3.42.0",
