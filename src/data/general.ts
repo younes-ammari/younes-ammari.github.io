@@ -61,7 +61,7 @@ export const profileImage = "/assets/images/profile-image.jpg";
 export const urls = {
     phone: "00213669733869",
     x: "https://x.com/younes_ammari99",
-    email: "mailto:dev.younes.ammari@gmail.com",
+    email: "dev.younes.ammari@gmail.com",
     github: "https://github.com/younes-ammari?subject=Collaboration%20Opportunity%20with%20Younes%20Ammari",
     linkedIn: "https://www.linkedin.com/in/younes-ammari/",
     cv: "/assets/pdf/younes-ammari-cv.pdf",

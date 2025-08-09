@@ -1,10 +1,14 @@
 import { Badge } from '@/components/ui/badge'
-import { Job } from '@/data/workExperience'
+import { makePeriod } from '@/lib/utils'
+import { RichText } from '@payloadcms/richtext-lexical/react'
+
+// import { Job } from '@/data/workExperience'
 import { BriefcaseBusiness } from 'lucide-react'
+import { Experience } from 'payload-types'
 import React from 'react'
 
 type WorkExperienceItemProp = {
-    job: Job
+    job: Experience
     isLatest?: boolean
 }
 
@@ -29,8 +33,10 @@ export default function WorkExperienceItem({
                     <Badge className="ml-2 rounded-md">Latest</Badge>
                 }
             </h3>
-            <time className="block mb-2 text-sm font-normal leading-none text-gray-400 dark:text-gray-500">{job.period}</time>
-            <p className="mb-4 text-base font-normal text-gray-500 dark:text-gray-400">{job.description}</p>
+            <time className="block mb-2 text-sm font-normal leading-none text-gray-400 dark:text-gray-500">{makePeriod(job.startDate, job.endDate)}</time>
+            {/* <p className="mb-4 text-base font-normal text-gray-500 dark:text-gray-400">{job.description}</p> */}
+            {job.description && <RichText data={job.description} className='mb-4 text-base text-gray-500 dark:text-gray-400'/>}
         </div>
     )
 }
+

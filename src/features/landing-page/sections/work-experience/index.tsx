@@ -1,9 +1,15 @@
+
 import React from 'react'
 import WorkExperienceItem from './item'
-import { workExperience } from '@/data/workExperience'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { Experience } from 'payload-types'
 
-export default function WorkExperience() {
+
+export default function WorkExperience({
+    experiences
+}: {
+    experiences: Experience[]
+}) {
     return (
         <Card>
             <CardHeader>
@@ -11,7 +17,7 @@ export default function WorkExperience() {
             </CardHeader>
             <CardContent>
                 <div className="relative border-l border-gray-200 dark:border-gray-700 ml-3">
-                    {workExperience.map((job, index) => (
+                    {experiences.map((job, index) => (
                         <WorkExperienceItem
                             key={index}
                             job={job}

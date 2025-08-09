@@ -1,8 +1,9 @@
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'
-import { projects } from '@/data/projects'
+import { upperCaseFirstLetter } from '@/lib/utils'
 import { ChevronRight, Code, Eye } from 'lucide-react'
 import Image from 'next/image'
+import { Project } from 'payload-types'
 import React from 'react'
 
 
@@ -12,6 +13,7 @@ type ProjectsSectionProps = {
     activeFilter: string; // Add activeFilter prop
     onFilter: (category: string) => void; // Add onFilter prop
     onViewMore: () => void; // Add onViewMore prop
+    projects:Project[];
 }
 
 export default function ProjectsSection({
@@ -20,6 +22,7 @@ export default function ProjectsSection({
     activeFilter,
     onFilter,
     onViewMore,
+    projects,
 }: ProjectsSectionProps) {
     return (
         <Card>
@@ -33,7 +36,7 @@ export default function ProjectsSection({
                             onClick={() => onFilter(category)}
                             size="sm"
                         >
-                            {category}
+                            {upperCaseFirstLetter(category)}
                         </Button>
                     ))}
                 </div>
@@ -41,7 +44,7 @@ export default function ProjectsSection({
             <CardContent>
                 <div className="grid gap-4">
                     {projects
-                        .filter(project => projectFilter === 'All' || project.category === projectFilter)
+                        .filter(project => projectFilter === 'All' || project.category?.toLocaleLowerCase() === projectFilter)
                         .slice(0, activeFilter === 'All' ? 3 : undefined)
                         .map((project, index) => (
                             <Card key={index}>
@@ -66,13 +69,13 @@ export default function ProjectsSection({
                                             <h3 className="text-xl font-semibold mb-2">{project.title}</h3>
                                             <p className="text-gray-600 dark:text-gray-300 mb-2">{project.description}</p>
                                             <div className="flex justify-center md:justify-start items-center space-x-2">
-                                                {project.url && (
-                                                    <Button size="sm" onClick={() => window.open(project.url, '_blank')}>
+                                                {project.demoLink && (
+                                                    <Button size="sm" onClick={() => window.open(project.demoLink!, '_blank')}>
                                                         <Eye className="mr-2 h-4 w-4" /> View
                                                     </Button>
                                                 )}
-                                                {project.sourceCode && (
-                                                    <Button size="sm" variant="outline" onClick={() => window.open(project.sourceCode, '_blank')}>
+                                                {project.repositoryLink && (
+                                                    <Button size="sm" variant="outline" onClick={() => window.open(project.repositoryLink!, '_blank')}>
                                                         <Code className="mr-2 h-4 w-4" /> Source
                                                     </Button>
                                                 )}

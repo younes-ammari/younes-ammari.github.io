@@ -1,12 +1,18 @@
 import React from 'react'
 import { Card } from './ui/card'
 import { FileUser } from 'lucide-react'
-import { urls } from '@/data/general'
+import payload from '@/app/(payload)/local-api';
 
 // cv card button
-export default function MyCVCard() {
+export default async function MyCVCard() {
+
+    const profile = await payload.findGlobal({
+        slug: 'profile',
+        depth: 0,
+    });
+    if (!profile.cv) return null;
     return (
-        <a href={urls.cv} target='_blank' rel='noreferrer'>
+        <a href={profile.cv} target='_blank' rel='noreferrer'>
             <Card className='p-4 mb-4 flex hover:bg-primary hover:text-primary-foreground items-center justify-start flex-row space-x-2'>
                 <FileUser className='size-8' />
                 <div>

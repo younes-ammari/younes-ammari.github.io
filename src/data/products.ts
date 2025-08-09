@@ -66,7 +66,7 @@ export const products = [
         description: "Authentication kit for Expo applications.",
         image: "/assets/images/expo-auth.jpg",
         // image: placeholderImage, // Replace with actual image URL or path
-        category: "Tools",
+        category: "Mobile",
         url: "https://codecanyon.net/item/expo-authentication-kit/49379847", // Replace with actual URL
     },
 ];

@@ -1,6 +1,13 @@
 import type { NextConfig } from "next";
 
+import { withPayload } from '@payloadcms/next/withPayload'
+
+// /** @type {import('next').NextConfig} */
 const nextConfig: NextConfig = {
+  // Your Next.js config here
+  experimental: {
+    reactCompiler: false,
+  },
   /* config options here */
   reactStrictMode: true,
   images: {
@@ -12,7 +19,9 @@ const nextConfig: NextConfig = {
       },
     ],
   },
-  output: "export", 
-};
+  // output: "export",
+}
 
-export default nextConfig;
+// Make sure you wrap your `nextConfig`
+// with the `withPayload` plugin
+export default withPayload(nextConfig);

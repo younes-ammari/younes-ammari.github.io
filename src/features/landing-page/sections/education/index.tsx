@@ -1,9 +1,13 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { educations } from '@/data/educations'
 import React from 'react'
 import EducationItem from './item'
+import { Education } from 'payload-types'
 
-export default function EducationSection() {
+export default function EducationSection({
+    educations
+}: {
+    educations: Education[]
+}) {
     return (
         <Card>
             <CardHeader>

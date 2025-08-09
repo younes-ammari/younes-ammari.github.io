@@ -7,26 +7,44 @@ import { Badge } from "@/components/ui/badge"
 import Image from 'next/image'
 import { ChevronRight, Check, } from 'lucide-react'
 
-// Import data
-import { projects } from '@/data/projects'
-import { certifications, filterButtons, skills, } from '@/data/general'
-import { blogPosts } from '@/data/posts'
-import { products } from '@/data/products'
+import { filterButtons, } from '@/data/general'
 import EducationSection from './sections/education'
 import AboutMe from './sections/about-me'
 import WorkExperience from './sections/work-experience'
 import ProjectsSection from './sections/projects'
-import { Progress, ProgressIndicator } from '@radix-ui/react-progress'
-import { useTheme } from 'next-themes'
-import { getUniqueCategories } from '@/lib/utils'
+import { getUniqueCategories, upperCaseFirstLetter } from '@/lib/utils'
 import FilterButtonsNav from '@/components/FilterButtonsNav'
+import { Certificate, Education, Experience, Post, Product, Profile, Project, Skill } from 'payload-types'
 
 // const placeholderImage = "/assets/images/placeholder.jpg";
 
 
-export default function LandingPage() {
-  const { theme } = useTheme()
-  const darkMode = theme == "dark"
+export interface LandingPageProps {
+  awards?: React.ReactNode;
+  calendly?: React.ReactNode;
+  technology?: React.ReactNode;
+  skills: Skill[];
+  certificates: Certificate[];
+  experiences: Experience[];
+  educations: Education[];
+  profile: Profile;
+  projects: Project[];
+  products: Product[];
+  posts: Post[];
+}
+
+export default function LandingPage({
+  skills,
+  certificates: certifications,
+  experiences,
+  educations,
+  profile,
+  projects,
+  products,
+  posts
+}: LandingPageProps) {
+  // const { theme } = useTheme()
+  // const darkMode = theme == "dark"
   const [activeFilter, setActiveFilter] = useState('All')
   const [projectFilter, setProjectFilter] = useState('All')
   const [productFilter, setProductFilter] = useState('All')
@@ -61,13 +79,13 @@ export default function LandingPage() {
       {
         activeFilter === 'All' &&
         <>
-          <AboutMe />
-          <EducationSection />
+          <AboutMe profile={profile} />
+          <EducationSection educations={educations} />
         </>
       }
       {
         (activeFilter === 'All' || activeFilter === 'experience') && (
-          <WorkExperience />
+          <WorkExperience experiences={experiences} />
         )
       }
 
@@ -79,6 +97,7 @@ export default function LandingPage() {
             activeFilter={activeFilter}
             onFilter={(category) => setProjectFilter(category)}
             onViewMore={() => viewMoreHandler("projects")}
+            projects={projects}
           />
 
         )
@@ -92,7 +111,7 @@ export default function LandingPage() {
             </CardHeader>
             <CardContent>
               <div className="grid gap-4">
-                {blogPosts
+                {posts
                   .slice(0, activeFilter === 'All' ? 3 : undefined)
                   .map((post, index) => (
                     <Card key={index} style={{ cursor: 'pointer' }}>
@@ -105,7 +124,8 @@ export default function LandingPage() {
                           className="w-full h-48 object-cover"
                         />
                       )}
-                      <CardContent onClick={() => { if (post.url) { window.open(post.url, '_blank') } }} className="p-4">
+                      <CardContent
+                        className="p-4">
                         <h3 className="text-xl font-semibold mb-2">{post.title}</h3>
                         <p className="text-gray-600 dark:text-gray-300">{post.description}</p>
                       </CardContent>
@@ -135,7 +155,7 @@ export default function LandingPage() {
                     onClick={() => setProductFilter(category)}
                     size="sm"
                   >
-                    {category}
+                    {upperCaseFirstLetter(category)}
                   </Button>
                 ))}
               </div>
@@ -143,18 +163,18 @@ export default function LandingPage() {
             <CardContent>
               <div className="grid gap-4">
                 {products
-                  .filter(product => productFilter === 'All' || product.category === productFilter)
+                  .filter(product => productFilter === 'All' || product.category?.toLowerCase() === productFilter)
                   .slice(0, activeFilter === 'All' ? 3 : undefined)
                   .map((product, index) => (
                     <Card
                       style={{ cursor: 'pointer' }}
                       key={index}
-                      onClick={() => window.open(product.url, '_blank')}
+                      onClick={() => product.link ? window.open(product.link, '_blank') : null}
                     >
                       <CardContent className="p-4">
                         <div className="flex flex-col md:flex-row items-center md:space-x-4 space-y-4 md:space-y-0">
                           {/* Image */}
-                          <div className="relative h-40 w-full md:w-5/12">
+                          {product.image && <div className="relative h-40 w-full md:w-5/12">
                             <Image
                               unoptimized
                               width={700}  // This will act as the aspect ratio reference
@@ -163,7 +183,7 @@ export default function LandingPage() {
                               alt={product.title}
                               className="rounded-lg w-full h-full object-cover"
                             />
-                          </div>
+                          </div>}
                           {/* Title and Description */}
                           <div className="flex-1 text-center md:text-left">
                             <h3 className="text-xl font-semibold mb-2">{product.title}</h3>
@@ -198,7 +218,7 @@ export default function LandingPage() {
                     onClick={() => setCertFilter(category)}
                     size="sm"
                   >
-                    {category}
+                    {upperCaseFirstLetter(category)}
                   </Button>
                 ))}
               </div>
@@ -214,8 +234,8 @@ export default function LandingPage() {
                       <span className='flex-1 whitespace-normal'>
                         {cert.name}
                         <span className="flex-1 whitespace-break-spaces text-gray-500 dark:text-gray-400">
-                          {certFilter === 'All' && <Badge variant={"secondary"} className='ml-2 whitespace-break-spaces rounded-md'>{cert.type}</Badge>}
-                          <Badge variant={"outline"} className='whitespace-break-spaces rounded-md ml-2'>{cert.organization}</Badge>
+                          {certFilter === 'All' && <Badge variant={"secondary"} className='ml-2 whitespace-break-spaces rounded-md'>{upperCaseFirstLetter(cert.type)}</Badge>}
+                          <Badge variant={"outline"} className='whitespace-break-spaces rounded-md ml-2'>{cert.provider}</Badge>
                         </span>
                       </span>
                     </li>
@@ -239,7 +259,7 @@ export default function LandingPage() {
                     onClick={() => setSkillFilter(category)}
                     size="sm"
                   >
-                    {category}
+                    {upperCaseFirstLetter(category)}
                   </Button>
                 ))}
               </div>
@@ -254,9 +274,9 @@ export default function LandingPage() {
                         <span className="text-base font-medium">{skill.name}</span>
                         {/* <span className="text-sm font-medium text-gray-500 dark:text-gray-400">{skill.level}%</span> */}
                       </div>
-                      <Progress value={skill.level / 100} color='pink' className="w-full h-2 rounded-md" >
+                      {/* <Progress value={skill.level / 100} color='pink' className="w-full h-2 rounded-md" >
                         <ProgressIndicator color='red' style={{ width: `${skill.level}%` }} />
-                      </Progress>
+                      </Progress> */}
                     </div>
                   ))}
               </div>
@@ -266,7 +286,7 @@ export default function LandingPage() {
       }
 
 
-      {
+      {/* {
         activeFilter === 'All' && (<Card>
           <CardHeader>
             <CardTitle>Github</CardTitle>
@@ -282,7 +302,7 @@ export default function LandingPage() {
             />
           </CardContent>
         </Card>)
-      }
+      } */}
     </div >
   )
 }

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import "../../styles/globals.css";
+import "@/styles/globals.css";
 import Providers from "@/providers";
 import Header from "@/features/landing-page/header";
 import ScrollToTop from "@/components/scroll-to-top";
@@ -62,7 +62,7 @@ export default function RootLayout({
                 {children}
 
                 <div className="space-y-6">
-                  <MyCVCard/>
+                  <MyCVCard />
                   {technology}
                   {awards}
                   {calendly}

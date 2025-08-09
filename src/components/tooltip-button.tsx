@@ -5,7 +5,7 @@ import { Button } from './ui/button';
 type TooltipButtonProps = {
     icon: React.ReactNode;
     tooltipText: string;
-    onClick: () => void;
+    onClick?: () => void;
 }
 
 export default function TooltipButton({ icon, tooltipText, onClick }: TooltipButtonProps) {
