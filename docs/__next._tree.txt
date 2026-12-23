@@ -4,6 +4,6 @@
 3:[["children",{"s":"__PAGE__","h":32}]]
 4:[["children",{"s":"__PAGE__","h":32}]]
 5:[["children",{"s":"__PAGE__","h":32}]]
-2:[["children",{"s":"__PAGE__","h":128}],["awards",{"s":"(__SLOT__)","h":64,"c":"$Q3"}],["calendly",{"s":"(__SLOT__)","h":64,"c":"$Q4"}],["technology",{"s":"(__SLOT__)","h":64,"c":"$Q5"}]]
-1:[["children",{"s":"(front-end)","h":48,"c":"$Q2"}]]
-0:{"b":"NSk25Gxb7AwGX-Bt-NpFd","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+2:[["children",{"s":"__PAGE__","h":160}],["awards",{"s":"(__SLOT__)","h":64,"c":"$Q3"}],["calendly",{"s":"(__SLOT__)","h":64,"c":"$Q4"}],["technology",{"s":"(__SLOT__)","h":64,"c":"$Q5"}]]
+1:[["children",{"s":"(front-end)","h":112,"c":"$Q2"}]]
+0:{"b":"B9N-qjpMb9Tp4ff3PFFkF","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

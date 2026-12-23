@@ -64,7 +64,6 @@ export const urls = {
     email: "dev.younes.ammari@gmail.com",
     github: "https://github.com/younes-ammari?subject=Collaboration%20Opportunity%20with%20Younes%20Ammari",
     linkedIn: "https://www.linkedin.com/in/younes-ammari/",
-    cv: "/assets/pdf/younes-ammari-cv.pdf",
 };
 export const filterButtons = [
     { id: 'All', label: 'All' },
