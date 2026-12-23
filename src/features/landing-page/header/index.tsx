@@ -1,18 +1,10 @@
 import Image from "next/image";
 import { profileImage } from "@/data/general";
 import ActionButtons from "./action-buttons";
-import payload from "@/app/(payload)/local-api";
+import getContent from "@/data/content";
 
-export default async function Header() {
-    const profile = await payload.findGlobal({
-        slug: 'profile',
-        depth: 0,
-    });
-
-    const links = await payload.findGlobal({
-        slug: 'links',
-        depth: 0,
-    });
+export default function Header() {
+    const { profile, links } = getContent();
 
     return (
         <header className="bg-background">

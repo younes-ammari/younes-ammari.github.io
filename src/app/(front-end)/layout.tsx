@@ -17,6 +17,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://ynsamr.com"),
   title: "Younes AMMARI - Doctor & Developer",
   description: "Personal website of Younes AMMARI, a Medical Doctor & Full Stack Developer.",
   keywords: "Younes AMMARI, doctor, developer, personal website",

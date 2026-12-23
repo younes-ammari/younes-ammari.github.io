@@ -1,30 +1,13 @@
 import type { NextConfig } from "next";
 
-import { withPayload } from '@payloadcms/next/withPayload'
-
-// /** @type {import('next').NextConfig} */
 const nextConfig: NextConfig = {
-  // Your Next.js config here
-  eslint:{
-    ignoreDuringBuilds: true, // Ignore ESLint errors during build
-  },
-  experimental: {
-    reactCompiler: false,
-  },
-  /* config options here */
+  // Static site: no server needed. `pnpm build` copies the result to docs/,
+  // which GitHub Pages serves.
+  output: "export",
   reactStrictMode: true,
   images: {
-    unoptimized: true, // Disable image optimization
-    remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: '**',
-      },
-    ],
+    unoptimized: true,
   },
-  // output: "export",
-}
+};
 
-// Make sure you wrap your `nextConfig`
-// with the `withPayload` plugin
-export default withPayload(nextConfig);
+export default nextConfig;

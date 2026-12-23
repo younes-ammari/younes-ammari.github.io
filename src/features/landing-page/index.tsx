@@ -13,8 +13,9 @@ import AboutMe from './sections/about-me'
 import WorkExperience from './sections/work-experience'
 import ProjectsSection from './sections/projects'
 import { getUniqueCategories, upperCaseFirstLetter } from '@/lib/utils'
+import Markdown from '@/components/markdown'
 import FilterButtonsNav from '@/components/FilterButtonsNav'
-import { Certificate, Education, Experience, Post, Product, Profile, Project, Skill } from 'payload-types'
+import { Certificate, Education, Experience, Post, Product, Profile, Project, Skill } from '@/types/content'
 
 // const placeholderImage = "/assets/images/placeholder.jpg";
 
@@ -127,7 +128,7 @@ export default function LandingPage({
                       <CardContent
                         className="p-4">
                         <h3 className="text-xl font-semibold mb-2">{post.title}</h3>
-                        <p className="text-gray-600 dark:text-gray-300">{post.description}</p>
+                        <Markdown html={post.description} className="text-gray-600 dark:text-gray-300" />
                       </CardContent>
                     </Card>
                   ))}
@@ -187,7 +188,7 @@ export default function LandingPage({
                           {/* Title and Description */}
                           <div className="flex-1 text-center md:text-left">
                             <h3 className="text-xl font-semibold mb-2">{product.title}</h3>
-                            <p>{product.description}</p>
+                            <Markdown html={product.description} />
                           </div>
                         </div>
                       </CardContent>

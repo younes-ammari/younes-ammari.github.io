@@ -1,8 +1,8 @@
 import { makePeriod } from '@/lib/utils'
-import { RichText } from '@payloadcms/richtext-lexical/react'
 import { GraduationCap } from 'lucide-react'
-import { Education } from 'payload-types'
+import { Education } from '@/types/content'
 import React from 'react'
+import Markdown from '@/components/markdown'
 
 type EducationItemProps = {
     item: Education
@@ -23,7 +23,7 @@ export default function EducationItem({
                 {item.degree} at {item.university}
             </h3>
             <time className="block mb-2 text-sm font-normal leading-none text-gray-400 dark:text-gray-500">{makePeriod(item.startDate, item.endDate)}</time>
-            {item.description && <RichText data={item.description} className='mb-4 text-base text-gray-500 dark:text-gray-400' />}
+            {item.description && <Markdown html={item.description} className='mb-4 text-base text-gray-500 dark:text-gray-400' />}
 
         </div>
     )

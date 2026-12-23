@@ -1,11 +1,7 @@
-// import { awards } from '@/data/general'
-import payload from '@/app/(payload)/local-api'
+import getContent from '@/data/content'
 import RenderAwards from './render-awards'
 
-export default async function AwardsPage() {
-    const { docs: awards } = await payload.find({
-        collection: 'awards',
-    })
-
-    return <RenderAwards awards={awards} />
+export default function AwardsPage() {
+    const content = getContent();
+    return <RenderAwards awards={content.awards} />
 }

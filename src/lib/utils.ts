@@ -22,7 +22,7 @@ export const upperCaseFirstLetter = (str: string): string => {
 
 // change date from MM/DD/YYYY to MM YYYY format as string like "Aug 2023 - Dec 2023"
 export function formatDate(date: string): string {
-  const options: Intl.DateTimeFormatOptions = { month: 'short', year: 'numeric' }
+  const options: Intl.DateTimeFormatOptions = { month: 'short', year: 'numeric', timeZone: 'UTC' }
   return new Date(date).toLocaleDateString('en-US', options)
 }
 

@@ -2,7 +2,7 @@
 import React from 'react'
 import WorkExperienceItem from './item'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { Experience } from 'payload-types'
+import { Experience } from '@/types/content'
 
 
 export default function WorkExperience({

@@ -1,4 +1,6 @@
 @import 'tailwindcss';
+/* docs/ is the build output, so don't scan it for class names */
+@source not '../../docs';
 
 @plugin 'tailwindcss-animate';
 
@@ -161,4 +163,19 @@
   body {
     @apply bg-background text-foreground;
   }
+}
+/* Text written in Markdown (content/) */
+.markdown > * + * {
+  margin-top: 0.75rem;
+}
+.markdown ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+}
+.markdown ol {
+  list-style: decimal;
+  padding-left: 1.25rem;
+}
+.markdown a {
+  text-decoration: underline;
 }

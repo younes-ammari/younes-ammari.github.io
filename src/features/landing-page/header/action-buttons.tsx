@@ -6,7 +6,7 @@ import { Moon, Sun, Mail, Github, Linkedin, Calendar, X } from "lucide-react";
 import TooltipButton from "@/components/tooltip-button";
 import { urls } from "@/data/general";
 import { useTheme } from "next-themes"; // Import useTheme from next-themes
-import { Link as LinkType, Profile } from 'payload-types';
+import { Link as LinkType, Profile } from '@/types/content';
 import Link from 'next/link';
 
 export default function ActionButtons({

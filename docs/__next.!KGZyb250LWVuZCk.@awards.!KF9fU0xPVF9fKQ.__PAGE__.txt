@@ -1,0 +1,22 @@
+3:"$Sreact.fragment"
+4:"/_next/static/chunks/10etag5k-9j2l.js"
+5:I[54040,["$4"],"default"]
+6:I[51816,["$4"],"default"]
+b:"/_next/static/chunks/0ich8ff6qxm2b.js"
+c:"/_next/static/chunks/2ikjd1-rj97f5.js"
+d:"/_next/static/chunks/1dbf8nyh9mgu7.js"
+e:"/_next/static/chunks/425lmi844liuc.js"
+f:"/_next/static/chunks/2fyw23h4lrbln.js"
+10:I[72819,["$b","$c","$d","$e","$f"],"default"]
+8:X
+8:C
+9:X
+a:[["children",{"s":"__PAGE__","h":32,"d":{"r":["$","$3","c",{"children":[["$","$L10",null,{"awards":[{"name":"2nd place at Startup Weekend Sidi Bel-Abbes Competition","level":"national"},{"name":"1st place at TAHADIGIMACT Hackathon","level":"national"},{"name":"1st place at Algeria Junior Entrepreneurs Competition","level":"national"},{"name":"3rd place at Desert Impact Hackathon","level":"national"},{"name":"Top 60 projects among 222 in Hajj & Umrah Challenge (Mataa project)","level":"international"},{"name":"Top 5 Best Projects in Generative AI Hackathon (Virtual AI Patient)","level":"international"}]}],[["$","script","script-0",{"src":"/_next/static/chunks/2fyw23h4lrbln.js","async":true}]],null]}],"p":"$@11","v":null,"s":"$9"}}]]
+2:[["awards",{"s":"(__SLOT__)","h":64,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+1:[["children",{"s":"(front-end)","h":48,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":80,"c":"$Q1"}},"u":"$@12","b":"NSk25Gxb7AwGX-Bt-NpFd"}
+12:true
+9:300
+9:C
+11:"$undefined"
+7:"$undefined"

@@ -1,15 +1,7 @@
-import React from 'react'
-import RenderCalendly from './render-calendly';
-import payload from '@/app/(payload)/local-api';
+import getContent from '@/data/content'
+import RenderCalendly from './render-calendly'
 
-export default async function CalendlyPage() {
-
-    const links = await payload.findGlobal({
-        slug: 'links',
-        depth: 0,
-    });
-
-    return (
-        <RenderCalendly url={links.calendly ?? ""}/>
-    )
+export default function CalendlyPage() {
+    const content = getContent();
+    return <RenderCalendly url={content.links.calendly ?? ""} />
 }

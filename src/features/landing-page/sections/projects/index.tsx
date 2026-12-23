@@ -3,8 +3,9 @@ import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/componen
 import { upperCaseFirstLetter } from '@/lib/utils'
 import { ChevronRight, Code, Eye } from 'lucide-react'
 import Image from 'next/image'
-import { Project } from 'payload-types'
+import { Project } from '@/types/content'
 import React from 'react'
+import Markdown from '@/components/markdown'
 
 
 type ProjectsSectionProps = {
@@ -67,7 +68,7 @@ export default function ProjectsSection({
                                         {/* Title, Description, and Buttons */}
                                         <div className="flex-1 text-center md:text-left">
                                             <h3 className="text-xl font-semibold mb-2">{project.title}</h3>
-                                            <p className="text-gray-600 dark:text-gray-300 mb-2">{project.description}</p>
+                                            <Markdown html={project.description} className="text-gray-600 dark:text-gray-300 mb-2" />
                                             <div className="flex justify-center md:justify-start items-center space-x-2">
                                                 {project.demoLink && (
                                                     <Button size="sm" onClick={() => window.open(project.demoLink!, '_blank')}>

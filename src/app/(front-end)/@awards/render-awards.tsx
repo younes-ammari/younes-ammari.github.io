@@ -6,7 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { getUniqueCategories, upperCaseFirstLetter } from '@/lib/utils'
 import { AwardIcon } from 'lucide-react'
 import React, { useState } from 'react'
-import { Award } from 'payload-types'
+import { Award } from '@/types/content'
 
 export default function RenderAwards({
     awards

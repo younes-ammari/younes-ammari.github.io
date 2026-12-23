@@ -1,6 +1,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { Profile } from 'payload-types';
+import { Profile } from '@/types/content';
 import React from 'react'
+import Markdown from '@/components/markdown'
 
 export default function AboutMe({ profile }: { profile: Profile }) {
 
@@ -10,11 +11,7 @@ export default function AboutMe({ profile }: { profile: Profile }) {
                 <CardTitle>About Me</CardTitle>
             </CardHeader>
             <CardContent>
-                <p className="text-gray-600 dark:text-gray-300">
-                    {/* As a medical doctor with a passion for technology, I bridge the gap between healthcare and software development. My unique background allows me to create innovative solutions that address real-world medical challenges, improving patient care and streamlining healthcare processes. */}
-
-                    {profile.bio}
-                </p>
+                <Markdown html={profile.bio} className="text-gray-600 dark:text-gray-300" />
             </CardContent>
         </Card>
     )

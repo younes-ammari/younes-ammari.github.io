@@ -1,11 +1,11 @@
 import { Badge } from '@/components/ui/badge'
 import { makePeriod } from '@/lib/utils'
-import { RichText } from '@payloadcms/richtext-lexical/react'
 
 // import { Job } from '@/data/workExperience'
 import { BriefcaseBusiness } from 'lucide-react'
-import { Experience } from 'payload-types'
+import { Experience } from '@/types/content'
 import React from 'react'
+import Markdown from '@/components/markdown'
 
 type WorkExperienceItemProp = {
     job: Experience
@@ -35,7 +35,7 @@ export default function WorkExperienceItem({
             </h3>
             <time className="block mb-2 text-sm font-normal leading-none text-gray-400 dark:text-gray-500">{makePeriod(job.startDate, job.endDate)}</time>
             {/* <p className="mb-4 text-base font-normal text-gray-500 dark:text-gray-400">{job.description}</p> */}
-            {job.description && <RichText data={job.description} className='mb-4 text-base text-gray-500 dark:text-gray-400'/>}
+            {job.description && <Markdown html={job.description} className='mb-4 text-base text-gray-500 dark:text-gray-400' />}
         </div>
     )
 }

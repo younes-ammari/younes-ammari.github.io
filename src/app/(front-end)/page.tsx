@@ -1,54 +1,18 @@
 import LandingPage from "@/features/landing-page";
-import payload from "../(payload)/local-api";
+import getContent from "@/data/content";
 
-export default async function Home() {
-
-  const { docs: skills } = await payload.find({
-    collection: 'skills',
-  })
-  const { docs: certificates } = await payload.find({
-    collection: 'certificates',
-  })
-
-  const { docs: experiences } = await payload.find({
-    collection: 'experiences',
-    sort: '-startDate',
-  })
-
-  const { docs: educations } = await payload.find({
-    collection: 'educations',
-    sort: '-startDate',
-  })
-
-  const { docs: projects } = await payload.find({
-    collection: 'projects',
-    sort: '-startDate',
-  })
-  const { docs: products } = await payload.find({
-    collection: 'products',
-    sort: '-startDate',
-  })
-
-  const { docs: posts } = await payload.find({
-    collection: 'posts',
-    sort: '-startDate',
-  })
-
-  const profile = await payload.findGlobal({
-    slug: 'profile',
-    depth: 0,
-  });
-
+export default function Home() {
+  const content = getContent();
   return (
     <LandingPage
-      skills={skills}
-      certificates={certificates}
-      experiences={experiences}
-      educations={educations}
-      profile={profile}
-      projects={projects}
-      products={products}
-      posts={posts}
+      skills={content.skills}
+      certificates={content.certificates}
+      experiences={content.experiences}
+      educations={content.educations}
+      profile={content.profile}
+      projects={content.projects}
+      products={content.products}
+      posts={content.posts}
     />
   );
 }

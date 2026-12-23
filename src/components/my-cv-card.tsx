@@ -1,15 +1,11 @@
 import React from 'react'
 import { Card } from './ui/card'
 import { FileUser } from 'lucide-react'
-import payload from '@/app/(payload)/local-api';
+import getContent from '@/data/content'
 
 // cv card button
-export default async function MyCVCard() {
-
-    const profile = await payload.findGlobal({
-        slug: 'profile',
-        depth: 0,
-    });
+export default function MyCVCard() {
+    const { profile } = getContent();
     if (!profile.cv) return null;
     return (
         <a href={profile.cv} target='_blank' rel='noreferrer'>
