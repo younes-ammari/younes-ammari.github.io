@@ -15,12 +15,13 @@ pnpm dev
 
    | File | What it holds |
    | --- | --- |
-   | `profile.md` | Name, contact details, links; the text is the "About Me" section |
-   | `experiences/`, `educations/`, `projects/`, `products/`, `posts/` | One file per entry: details at the top, description below |
-   | `skills.md`, `certificates.md`, `awards.md` | One table row per item |
-   | `tools.md` | One bullet per tool |
+   | `profile.md` | Contact details and titles at the top, then the Doctor and Developer texts |
+   | `projects/` | One file per project, shown in number order |
+   | `services.md` | One table row per service |
+   | `background.md` | Two lists: jobs and awards |
+   | `archive/` | Old content, not shown on the site |
 
-   To add an entry, copy a file and give it the next number. The highest number is shown first. Dates are `YYYY-MM`; leave out `endDate` for a current job.
+   In a project, `## Clinic` is the problem (left) and `## Code` is the solution (right). Projects with an `image` get a picture; the others show as one line. Put pictures in `public/assets/images/`.
 
 2. Build and push:
 

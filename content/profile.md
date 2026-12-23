@@ -1,13 +1,24 @@
 ---
-full-name: "Younes AMMARI"
-title: "Medical Doctor & Full Stack Developer"
+name: "Younes Ammari"
+photo: "/assets/images/profile-image.jpg"
+together: "Together: medtech and digital solutions"
+projectsTitle: "What the two sides make"
+contactTitle: "Bring me a problem from either side"
 email: "dev.younes.ammari@gmail.com"
-phone: "+213669733869"
-location: "El Oued, Algeria"
-calendly: "https://calendly.com/dev-younes-ammari"
-github: "https://github.com/younes-ammari"
+whatsapp: "+213669733869"
+bookingLink: "https://calendly.com/dev-younes-ammari/30min"
 linkedin: "https://www.linkedin.com/in/younes-ammari/"
-X: "https://x.com/younes_ammari99"
+github: "https://github.com/younes-ammari"
 ---
 
-As a medical doctor with a passion for technology, I bridge the gap between healthcare and software development. My unique background allows me to create innovative solutions that address real-world medical challenges, improving patient care and streamlining healthcare processes.
+## Clinic
+
+### Doctor
+
+I know how a ward runs, what a chart leaves out, and how little time there is.
+
+## Code
+
+### Developer
+
+I design, build and ship web, mobile and AI products.
