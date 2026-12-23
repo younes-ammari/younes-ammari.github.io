@@ -1,7 +1,8 @@
 ---
 title: "MedAI"
 link: "https://medai.onrender.com"
-image: "/assets/images/skin.jpg"
+source: "https://github.com/younes-ammari/MedAI"
+image: "/assets/images/covers/medai.jpg"
 type: "Machine learning, web"
 ---
 

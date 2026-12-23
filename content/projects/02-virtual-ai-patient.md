@@ -1,7 +1,7 @@
 ---
 title: "Virtual AI Patient"
 link: "https://vaip.onrender.com"
-image: "/assets/images/vaip.jpg"
+image: "/assets/images/covers/vaip.jpg"
 type: "Generative AI, web"
 ---
 

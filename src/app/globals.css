@@ -3,7 +3,7 @@
   --ink: #15171a;
   --muted: #62676e;
   --rule: #dcdfe2;
-  --red: #e5202b; /* only for the dots */
+  --dot: #8db8e8; /* only for the dots */
   --mid: 300px; /* width of the shared middle column */
   --pad: 40px;
   color-scheme: light;
@@ -30,7 +30,7 @@ h3 { color: var(--ink); font-size: clamp(17px, 1.55vw, 21px); font-weight: 500; 
 .name { color: var(--ink); font-weight: 500; }
 
 /* The dot */
-.dot::before { content: ""; display: block; width: 12px; height: 12px; margin: 0 auto 12px; border-radius: 50%; background: var(--red); }
+.dot::before { content: ""; display: block; width: 12px; height: 12px; margin: 0 auto 12px; border-radius: 50%; background: var(--dot); }
 .project .dot::before { margin: 14px auto 6px; }
 .dot.small::before { width: 7px; height: 7px; margin-bottom: 5px; }
 
@@ -56,6 +56,7 @@ h3 { color: var(--ink); font-size: clamp(17px, 1.55vw, 21px); font-weight: 500; 
 .button:hover { background: #3a3e44; }
 .button.plain { background: none; color: var(--ink); }
 .button.plain:hover { background: #f0f1f3; }
+.button.source { position: relative; margin-top: 12px; padding: 9px 14px; font-size: 14px; }
 
 /* Sections */
 section { padding-bottom: 120px; }
@@ -63,7 +64,7 @@ section, footer { scroll-margin-top: 84px; }
 h2 { padding-inline: 20px; margin-bottom: 56px; font-size: 21px; font-weight: 500; text-align: center; text-wrap: balance; }
 
 .project { margin-bottom: 76px; }
-.project img { width: 100%; height: 188px; object-fit: cover; }
+.project img { width: 100%; height: auto; aspect-ratio: 300 / 188; object-fit: cover; }
 .project img, .hero img { filter: grayscale(1); transition: filter 0.25s; }
 .project:hover img, .project:focus-within img { filter: none; }
 .type { margin-top: 8px; font-size: 14px; }

@@ -11,7 +11,7 @@ const read = (file: string) => fs.readFileSync(path.join(root, file), "utf8");
 /** One half of a row: a title and some text */
 export type Side = { title: string; html: string };
 export type Pair = { clinic: Side; code: Side };
-export type Project = Pair & { id: string; title: string; link?: string; image?: string; type?: string };
+export type Project = Pair & { id: string; title: string; link?: string; source?: string; image?: string; type?: string };
 export type Service = { clinic: string; name: string; code: string };
 export type Profile = Pair & {
   name: string;

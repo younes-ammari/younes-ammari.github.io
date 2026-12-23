@@ -1,7 +1,7 @@
 ---
 title: "MedColl"
 link: "https://play.google.com/store/apps/details?id=com.shihabsoft.medcoll"
-image: "/assets/images/medcoll.jpg"
+image: "/assets/images/covers/medcoll.jpg"
 type: "Android, Google Play"
 ---
 

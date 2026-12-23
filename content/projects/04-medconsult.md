@@ -1,7 +1,7 @@
 ---
 title: "MedConsult"
 link: "https://play.google.com/store/apps/details?id=com.devyounes.medconsult"
-image: "/assets/images/medconsult.jpg"
+image: "/assets/images/covers/medconsult.jpg"
 type: "Android, Google Play"
 ---
 

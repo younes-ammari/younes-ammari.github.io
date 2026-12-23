@@ -1,6 +1,6 @@
 ---
 title: "My Medical Wallet"
-image: "/assets/images/wallet.jpg"
+image: "/assets/images/covers/wallet.jpg"
 type: "Web app"
 ---
 

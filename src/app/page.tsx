@@ -4,7 +4,7 @@ import { getBackground, getProfile, getProjects, getServices, type Side } from "
 // The logic of this page:
 //   left = clinic, right = code, in every row and at every width
 //   a project reads across: problem, product, solution
-//   the red dot marks what both sides make together
+//   the blue dot marks what both sides make together
 
 function Row({ left, mid, right, className = "" }: {
   left: React.ReactNode;
@@ -44,6 +44,13 @@ export default function Home() {
   const background = getBackground();
   const name = (p: { title: string; link?: string }) =>
     p.link ? <Out href={p.link} className="name">{p.title}</Out> : <span className="name">{p.title}</span>;
+
+  const source = (p: { title: string; source?: string }) =>
+    p.source && (
+      <Out href={p.source} className="button plain source">
+        Source code<span className="sr-only"> of {p.title}</span>
+      </Out>
+    );
 
   return (
     <>
@@ -85,7 +92,7 @@ export default function Home() {
                 className="project"
                 left={<Half side={p.clinic} />}
                 mid={<><img src={p.image} alt={`${p.title} screenshot`} loading="lazy" /><div className="dot">{name(p)}</div></>}
-                right={<><Half side={p.code} />{p.type && <p className="type">{p.type}</p>}</>}
+                right={<><Half side={p.code} />{p.type && <p className="type">{p.type}</p>}{source(p)}</>}
               />
             ) : (
               <Row
@@ -93,7 +100,7 @@ export default function Home() {
                 className="line"
                 left={<><p>{p.clinic.title}</p><Text html={p.clinic.html} /></>}
                 mid={<div className="dot small">{name(p)}</div>}
-                right={<><p>{p.code.title}</p><Text html={p.code.html} /></>}
+                right={<><p>{p.code.title}</p><Text html={p.code.html} />{source(p)}</>}
               />
             )
           )}

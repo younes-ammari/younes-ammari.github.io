@@ -10,9 +10,9 @@
 
 ## In competitions
 
-- Top 5, Generative AI Hackathon
-- Top 60 of 222, Hajj & Umrah Challenge
-- 1st, Algeria Junior Entrepreneurs
-- 1st, TAHADIGIMACT Hackathon
-- 2nd, Startup Weekend Sidi Bel-Abbes
-- 3rd, Desert Impact Hackathon
+- Semi-finalist, top 60 of 222, Hajj & Umrah Challenge, Jan 2023
+- Top 5 of 1,740, Generative AI Hackathon, Dec 2022
+- 3rd, Desert Impact Hackathon, Nov 2022
+- 1st, Algeria Junior Entrepreneurs, Jun 2022
+- 2nd, Startup Weekend Sidi Bel-Abbes, May 2022
+- 1st, TAHADIGIMACT Hackathon, Feb 2022
